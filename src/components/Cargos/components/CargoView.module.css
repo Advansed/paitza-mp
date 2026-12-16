@@ -307,7 +307,7 @@
 .bidPrimary {
   border: none;
   background: var(--gvr-primary, #2b5adc);
-  color: #fff;
+  color: var(--gvr-primary-ink, #042216);
 }
 
 .bidPrimary:hover {
@@ -350,7 +350,7 @@
   border: none;
   border-radius: var(--gvr-radius-lg, 16px);
   background: var(--gvr-primary, #2b5adc);
-  color: #fff;
+  color: var(--gvr-primary-ink, #042216);
   cursor: pointer;
   text-align: left;
   box-shadow: 0 8px 20px rgba(43, 90, 220, 0.25);
@@ -482,7 +482,7 @@
 .actionPrimary {
   border: none;
   background: var(--gvr-primary, #2b5adc);
-  color: #fff;
+  color: var(--gvr-primary-ink, #042216);
   box-shadow: 0 8px 20px rgba(43, 90, 220, 0.22);
 }
 
@@ -617,7 +617,7 @@
 .confirmSubmit {
   border: none;
   background: var(--gvr-primary, #2b5adc);
-  color: #fff;
+  color: var(--gvr-primary-ink, #042216);
   box-shadow: 0 8px 20px rgba(43, 90, 220, 0.22);
 }
 

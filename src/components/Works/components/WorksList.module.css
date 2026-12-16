@@ -78,7 +78,7 @@
 .viewBtnActive {
   background: var(--gvr-primary);
   border-color: transparent;
-  color: #fff;
+  color: var(--gvr-primary-ink, #042216);
 }
 
 .refreshBtn {
@@ -200,7 +200,7 @@
 .tabActive {
   background: var(--gvr-primary);
   border-color: transparent;
-  color: #fff;
+  color: var(--gvr-primary-ink, #042216);
 }
 
 .filterBtn {

@@ -1,5 +1,6 @@
 // src/services/socketService.ts
 import { io, Socket } from 'socket.io-client';
+import { appLocale } from '../i18n';
 import { socketActions } from '../Store/socketStore';
 import { loginGetters } from '../Store/loginStore';
 import { logApiRequest, logApiResponse } from '../utils/apiLogger';
@@ -76,6 +77,7 @@ class SocketService {
 
         if (loginGetters.isAuthenticated()) {
           this.emit('re_authorize', { token: loginGetters.getToken() });
+          this.syncLocale();
         }
 
         finish();
@@ -110,13 +112,23 @@ class SocketService {
     return this.pendingConnect;
   }
 
+  syncLocale() {
+    const token = loginGetters.getToken();
+    if (!token) return;
+    this.emit('set_locale', { token, locale: appLocale() });
+  }
+
   emit(eventName: string, data: any): boolean {
     if (!this.socket?.connected) {
       console.error('Socket не подключен');
       return false;
     }
 
-    this.socket.emit(eventName, data);
+    const withLocale = eventName === 'send_message' || eventName === 'get_messages';
+    const payload = withLocale && data && typeof data === 'object'
+      ? { ...data, locale: appLocale() }
+      : data;
+    this.socket.emit(eventName, payload);
     return true;
   }
 

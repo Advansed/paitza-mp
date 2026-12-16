@@ -283,27 +283,27 @@
 }
 
 .roleItem:hover {
-  background: rgba(255, 255, 255, 0.55);
+  background: var(--gvr-primary-soft);
 }
 
 .roleActive {
-  background-color: #1e2a44;
-  border-color: #1e2a44;
-  box-shadow: 0 4px 12px rgba(30, 42, 68, 0.28);
+  background: var(--gvr-primary);
+  border-color: var(--gvr-primary);
+  box-shadow: none;
 }
 
 .roleActive .roleText {
-  color: #fff;
+  color: var(--gvr-primary-ink);
   font-weight: 700;
 }
 
 .roleActive .roleIcon {
-  color: #fff;
+  color: var(--gvr-primary-ink);
 }
 
 .roleIcon {
   font-size: 1.15em;
-  color: #5a6478;
+  color: var(--gvr-text-muted);
   flex-shrink: 0;
 }
 

@@ -6,11 +6,11 @@
     /* ion-card читает --background; без этого в части браузеров (Comet)
        глобальный --background:#fff даёт белый фон + белый текст */
     --background: var(--main-color, #2b5adc);
-    --color: #fff;
+    --color: var(--gvr-primary-ink, #042216);
     background: var(--main-color, #2b5adc);
     background-color: var(--main-color, #2b5adc);
     border-radius: 10px;
-    color: #fff;
+    color: var(--gvr-primary-ink, #042216);
 }
 
 /* ========== Новый экран входа (по макету) ========== */
@@ -896,7 +896,7 @@
   max-height: 100%;
   overflow: hidden;
   box-sizing: border-box;
-  background: #fff;
+  background: var(--gvr-bg, #07111c);
 }
 
 .login-split {
@@ -942,7 +942,7 @@
   height: 36px;
   border-radius: 50%;
   background: var(--gvr-primary, #2b5adc);
-  color: #fff;
+  color: var(--gvr-primary-ink, #042216);
 }
 
 .login-promo-body {
@@ -1117,7 +1117,8 @@
 
 .login-panel .auth-btn-primary {
   margin-top: 18px;
-  background: var(--gvr-primary, #2b5adc);
+  background: var(--gvr-primary, #2ee59a);
+  color: var(--gvr-primary-ink, #042216);
 }
 
 .login-panel .auth-btn-primary:hover:not(:disabled) {

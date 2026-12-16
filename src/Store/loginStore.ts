@@ -52,6 +52,7 @@ export interface UserData {
   password:           string
   seller:             string
   gender:             boolean
+  birth_date?:        string
   ratings:            UserRatings
   agreements:         Agreements
   /** Комиссия платформы, % — приходит в ответе авторизации */
@@ -78,6 +79,7 @@ interface LoginState {
   account:            string
   seller:             string
   gender:             boolean
+  birth_date:         string
   ratings:            UserRatings
   agreements:         Agreements
   tax:                number
@@ -136,6 +138,7 @@ export const useLoginStore = create<LoginStore>()(
       account:          '',
       seller:           '',
       gender:           true,
+      birth_date:       '',
       ratings:          { orders: 0, rate: 0, invoices: 0, payd: 0 },
       agreements:       { ...EMPTY_AGREEMENTS },
       tax:              0,
@@ -176,6 +179,7 @@ export const useLoginStore = create<LoginStore>()(
         account:        '',
         seller:         '',
         gender:         true,
+        birth_date:     '',
         ratings:        { orders: 0, rate: 0, invoices: 0, payd: 0 },
         agreements:     { ...EMPTY_AGREEMENTS },
         tax:            0,

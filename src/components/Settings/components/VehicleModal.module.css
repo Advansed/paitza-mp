@@ -237,7 +237,7 @@
 .submit {
   border: none;
   background: var(--gvr-primary, #2b5adc);
-  color: #fff;
+  color: var(--gvr-primary-ink, #042216);
   box-shadow: 0 8px 18px rgba(43, 90, 220, 0.22);
 }
 

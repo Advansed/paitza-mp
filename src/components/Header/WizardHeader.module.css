@@ -6,7 +6,7 @@
   padding: 0.6em 0.8em;
   background: var(--main-color);
   border-radius: 0 0 10px 10px;
-  color: white;
+  color: var(--gvr-primary-ink, #042216);
   gap: 0.6em;
   width: 100%;
   box-sizing: border-box;
@@ -26,7 +26,7 @@
   font-size: 0.9em;
   font-weight: 600;
   text-align: center;
-  color: white;
+  color: var(--gvr-primary-ink, #042216);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -38,7 +38,7 @@
   font-size: 0.8em;
   font-weight: 400;
   text-align: center;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(4, 34, 22, 0.72);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -52,8 +52,8 @@
   min-height: 2.2em;
   border-radius: 50%;
   border: none;
-  background: rgba(255, 255, 255, 0.15);
-  color: white;
+  background: rgba(4, 34, 22, 0.12);
+  color: var(--gvr-primary-ink, #042216);
   display: flex;
   align-items: center;
   justify-content: center;

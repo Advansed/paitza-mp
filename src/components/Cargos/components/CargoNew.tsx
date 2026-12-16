@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { intlLocale } from '../../../i18n';
 import { useHistory } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -173,11 +174,7 @@ export const CargoNew: React.FC<CargoNewProps> = ({
   const basic = companyData?.plan !== 'pro';
   const companyCurrency = (companyData?.currency || 'RUB').toUpperCase();
   const moneyMark = moneySign(companyCurrency);
-  const numberLocale = i18n.language?.startsWith('zh')
-    ? 'zh-CN'
-    : i18n.language?.startsWith('en')
-      ? 'en-US'
-      : 'ru-RU';
+  const numberLocale = intlLocale(i18n.language);
   const companyLoading = useCompanyStore((state) => state.isLoading);
   const organizationRequired = useMemo(
     () => !companyLoading && companyGetters.getCompletionPercentage() < 80,

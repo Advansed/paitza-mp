@@ -11,6 +11,7 @@ export interface ChatMessage {
     recipient:          string
     cargo:              string
     message:            string
+    original?:          string
     image?:             string
     timestamp:          string
     isRead:             boolean

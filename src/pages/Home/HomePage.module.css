@@ -315,7 +315,7 @@
 .primaryAction {
   border: none;
   background: var(--gvr-primary);
-  color: #fff;
+  color: var(--gvr-primary-ink, #042216);
 }
 
 .primaryAction:hover {

@@ -102,6 +102,74 @@ function pickImageFromFileInput(): Promise<{
   });
 }
 
+/** Снимок документа: камера или галерея, без уменьшения до 600×800. */
+function pickDocumentFromFileInput(): Promise<string | null> {
+  return new Promise((resolve) => {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/*';
+    input.style.display = 'none';
+    document.body.appendChild(input);
+
+    const cleanup = () => {
+      input.remove();
+    };
+
+    input.onchange = async () => {
+      const file = input.files?.[0];
+      cleanup();
+      if (!file) {
+        resolve(null);
+        return;
+      }
+      try {
+        const dataUrl = await new Promise<string>((res, rej) => {
+          const reader = new FileReader();
+          reader.onload = () => res(String(reader.result));
+          reader.onerror = () => rej(reader.error);
+          reader.readAsDataURL(file);
+        });
+        const photo = await finalizeCapturedPhoto(dataUrl, file.type.split('/')[1]);
+        resolve(photo.dataUrl);
+      } catch {
+        resolve(null);
+      }
+    };
+
+    input.oncancel = () => {
+      cleanup();
+      resolve(null);
+    };
+
+    input.click();
+  });
+}
+
+export async function takeDocumentPhoto(): Promise<string | null> {
+  if (!Capacitor.isNativePlatform()) {
+    return pickDocumentFromFileInput();
+  }
+
+  try {
+    const image = await Camera.getPhoto({
+      quality: 90,
+      allowEditing: false,
+      resultType: CameraResultType.Base64,
+      source: CameraSource.Prompt,
+      correctOrientation: true,
+    });
+
+    if (!image?.base64String) return null;
+
+    await new Promise((resolve) => window.setTimeout(resolve, 400));
+    const photo = await finalizeCapturedPhoto(image.base64String, image.format);
+    return photo.dataUrl;
+  } catch (error) {
+    console.error('Document camera error:', error);
+    return pickDocumentFromFileInput();
+  }
+}
+
 export async function takePicture() {
     if (!Capacitor.isNativePlatform()) {
         return pickImageFromFileInput();

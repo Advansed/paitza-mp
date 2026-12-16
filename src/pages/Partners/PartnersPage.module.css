@@ -65,7 +65,7 @@
 
 .primaryBtn {
   background: var(--gvr-primary);
-  color: #fff;
+  color: var(--gvr-primary-ink, #042216);
 }
 
 .primaryBtn:hover {

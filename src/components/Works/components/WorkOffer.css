@@ -131,7 +131,7 @@
   --background: var(--main-color);
   --background-hover: var(--main-color);
   --background-activated: var(--main-color);
-  --color: white;
+  --color: var(--gvr-primary-ink, #042216);
 }
 
 .buttons ion-button:first-child:hover:not(:disabled) {

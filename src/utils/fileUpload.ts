@@ -270,7 +270,7 @@ export const uploadFileToDocs = async (
         type: file.type,
         attempt: attempt + 1,
       });
-      res = await fetch(`${API_BASE}/api/uploadFotos`, {
+      res = await fetch(`${API_BASE}/uploadFotos`, {
         method: 'POST',
         body: form,
       });
@@ -421,6 +421,8 @@ const isSignedObjectKey = (pathOrUrl: string): boolean => {
     key.startsWith('profile/') ||
     key.includes('/transports/') ||
     key.includes('/chats/') ||
+    key.includes('/identity/') ||
+    key.includes('/company/') ||
     /^[^/]+\/image\.[a-z0-9]+$/i.test(key)
   );
 };
@@ -621,6 +623,91 @@ export const useResolvedImageSrc = (pathOrUrl?: string | null): string => {
  * Проверка / распознавание фото паспорта (лицевая сторона и др.).
  * POST /api/check_passport_photo { token, filename }
  */
+export const checkIdentityDocument = async (
+  filename: string,
+  type: 'passport' | 'driver_license'
+): Promise<Record<string, any>> => {
+  const token = loginGetters.getToken();
+  if (!token) throw new Error('Нет токена авторизации');
+  if (!filename) throw new Error('Нет пути к файлу');
+  const key = filename.startsWith('/') ? filename.slice(1) : filename;
+  logApiRequest('http', 'api/check_identity_document', { filename: key, type });
+  const res = await fetch(`${API_BASE}/check_identity_document`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ token, filename: key, type }),
+  });
+  const raw = await res.text();
+  let data: Record<string, any> = {};
+  try {
+    data = raw ? JSON.parse(raw) : {};
+  } catch {
+    data = { message: raw.trim() };
+  }
+  logApiResponse('http', 'api/check_identity_document', data);
+  if (!res.ok || data?.success === false) {
+    logApiError('http', 'api/check_identity_document', data);
+    const message = String(data?.message || raw || '').trim();
+    throw new Error(message || `Ошибка проверки документа: HTTP ${res.status}`);
+  }
+  return data;
+};
+
+export const checkCompanyDocument = async (
+  filename: string,
+  country: string,
+  kind: 'legal' | 'sole'
+): Promise<Record<string, any>> => {
+  const token = loginGetters.getToken();
+  if (!token) throw new Error('Нет токена авторизации');
+  if (!filename) throw new Error('Нет пути к файлу');
+  const key = filename.startsWith('/') ? filename.slice(1) : filename;
+  const res = await fetch(`${API_BASE}/check_company_document`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ token, filename: key, country, kind }),
+  });
+  const raw = await res.text();
+  let data: Record<string, any> = {};
+  try {
+    data = raw ? JSON.parse(raw) : {};
+  } catch {
+    data = { message: raw.trim() };
+  }
+  if (!res.ok || data?.success === false) {
+    const message = String(data?.message || raw || '').trim();
+    throw new Error(message || `Ошибка проверки документа: HTTP ${res.status}`);
+  }
+  return data;
+};
+
+export const checkBankDocument = async (
+  filename: string,
+  country: string
+): Promise<Record<string, any>> => {
+  const token = loginGetters.getToken();
+  if (!token) throw new Error('Нет токена авторизации');
+  if (!filename) throw new Error('Нет пути к файлу');
+  const key = filename.startsWith('/') ? filename.slice(1) : filename;
+  const res = await fetch(`${API_BASE}/check_bank_document`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ token, filename: key, country }),
+  });
+  const raw = await res.text();
+  let data: Record<string, any> = {};
+  try {
+    data = raw ? JSON.parse(raw) : {};
+  } catch {
+    data = { message: raw.trim() };
+  }
+  if (!res.ok || data?.success === false) {
+    const message = String(data?.message || raw || '').trim();
+    throw new Error(message || `Ошибка проверки документа: HTTP ${res.status}`);
+  }
+  return data;
+};
+
 export const checkPassportPhoto = async (
   filename: string
 ): Promise<Record<string, any>> => {

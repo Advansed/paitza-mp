@@ -26,8 +26,8 @@
 }
 
 .btn.active {
-  background: var(--gvr-surface);
-  color: var(--gvr-text);
+  background: var(--gvr-primary);
+  color: var(--gvr-primary-ink);
   box-shadow: var(--gvr-shadow-sm);
   font-weight: 600;
   cursor: default;

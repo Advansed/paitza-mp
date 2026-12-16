@@ -276,7 +276,7 @@ ion-card.cargo-driver-card {
 
 .bg-2 {
     background: var(--main-color);
-    color: white; 
+    color: var(--gvr-primary-ink, #042216);
 }
 
 .bg-3 {
@@ -343,22 +343,14 @@ ion-card.cargo-driver-card {
 }
 
 
-/* Глобальные правила для отключения темной темы */
-/* Принудительно устанавливаем светлую тему для всех элементов */
-
-* {
-    color-scheme: light !important;
-}
-
-html {
-    color-scheme: light !important;
+html,
+body {
+    color-scheme: dark;
 }
 
 body {
-    background-color: white !important;
-    color: black !important;
-    color-scheme: light !important;
-    /* Обеспечиваем отступ сверху для body на устройствах без safe area */
+    background-color: var(--gvr-bg);
+    color: var(--gvr-text);
     padding-top: env(safe-area-inset-top, 0px);
     margin: 0;
     padding-left: 0;
@@ -368,92 +360,34 @@ body {
 #root,
 #root ion-app,
 #root .ion-page {
-    background-color: #fff !important;
-    --ion-background-color: #fff !important;
+    background-color: var(--gvr-bg);
+    --ion-background-color: var(--gvr-bg);
+    color: var(--gvr-text);
 }
 
-/* Не ставим --background на ion-app: переменная наследуется ion-card/ion-item
-   и в части Chromium-форков (Comet) перекрывает локальный фон компонентов */
-#root ion-content {
-    background-color: #fff !important;
-    --background: #fff !important;
-    --ion-background-color: #fff !important;
-}
-
-/* Отключаем темную тему для всех медиа-запросов */
-@media (prefers-color-scheme: dark) {
-    * {
-        color-scheme: light !important;
-    }
-}
-
-/* Фон белым даже при dark mode (системная или Ionic палитра) */
-@media (prefers-color-scheme: dark) {
-    html,
-    body,
-    ion-app,
-    .ion-palette-dark,
-    .cargos-module,
-    .a-container {
-        background-color: #fff !important;
-        --ion-background-color: #fff !important;
-    }
-    ion-content {
-        --background: #fff !important;
-        --ion-background-color: #fff !important;
-        background: #fff !important;
-    }
-}
-
-body.ion-palette-dark,
-html.ion-palette-dark,
-ion-app.ion-palette-dark {
-    background-color: #fff !important;
-    --ion-background-color: #fff !important;
-}
-
-body.ion-palette-dark ion-content,
-.ion-palette-dark ion-content {
-    --background: #fff !important;
-    --ion-background-color: #fff !important;
-    background: #fff !important;
-}
-
-/* Для элементов Ionic (если используется) */
+#root ion-content,
 ion-content {
-    --background: white !important;
-    --color: black !important;
+    background-color: var(--gvr-bg);
+    --background: var(--gvr-bg);
+    --ion-background-color: var(--gvr-bg);
+    --color: var(--gvr-text);
 }
 
 ion-item {
-    --background: white !important;
-    --color: black !important;
+    --background: var(--gvr-surface);
+    --color: var(--gvr-text);
 }
 
-/* ion-button {
-    --background: #f5f5f5 !important;
-    --color: black !important;
-} */
-
-/* Отключаем системные темные стили */
-meta[name="color-scheme"] {
-    content: "light" !important;
-}
-
-/* Принудительная светлая тема для веб-компонентов */
 :host {
-    color-scheme: light !important;
+    color-scheme: dark;
 }
 
-/* Отключаем CSS переменные темной темы */
 :root {
-    color-scheme:                   light !important;
-    --ion-color-primary:            #2b5adc !important;
-    --ion-color-secondary:          #ffba00 !important;
-    --main-color:                   #2b5adc;
-    --background-color:             #f0f3f8;
-    --dop-color:                    #ffba00;
-
+    color-scheme: dark;
+    --ion-color-secondary: #ffba00;
+    --main-color: var(--gvr-primary);
+    --background-color: var(--gvr-bg);
+    --dop-color: #ffba00;
 }
 
  .circle {

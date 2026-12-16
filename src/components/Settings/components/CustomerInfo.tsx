@@ -17,6 +17,8 @@ import {
   findCompanyCountry,
 } from '../../../Store/companyCountries';
 import { useToast } from '../../Toast';
+import { CompanyRegistrationUpload } from './CompanyRegistrationUpload';
+import { BankDetailsUpload } from './BankDetailsUpload';
 
 interface CustomerInfoProps {
   companyData: CompanyData | null;
@@ -25,6 +27,8 @@ interface CustomerInfoProps {
   embedded?: boolean;
   consentSlot?: React.ReactNode;
   footerSlot?: React.ReactNode;
+  section?: 'all' | 'organization' | 'bank';
+  onSaved?: () => void;
 }
 
 type FormState = Required<
@@ -111,23 +115,35 @@ export const CustomerInfo: React.FC<CustomerInfoProps> = ({
   embedded = false,
   consentSlot,
   footerSlot,
+  section = 'all',
+  onSaved,
 }) => {
   const { t, i18n } = useTranslation('settings');
   const toast = useToast();
   const [form, setForm] = useState<FormState>(() => toForm(companyData));
   const [showIntermediary, setShowIntermediary] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [registration, setRegistration] = useState(companyData?.registration ?? null);
+  const [bankDocument, setBankDocument] = useState(companyData?.bank_document ?? null);
 
   useEffect(() => {
     if (!companyData) return;
     const next = toForm(companyData);
     setForm(next);
+    if (companyData.registration?.file) setRegistration(companyData.registration);
+    if (companyData.bank_document?.file) setBankDocument(companyData.bank_document);
     if (next.intermediary_bank_name || next.intermediary_bank_swift) setShowIntermediary(true);
   }, [companyData]);
 
+  const showOrg = section === 'all' || section === 'organization';
+  const showBank = section === 'all' || section === 'bank';
   const isRu = form.country_code === 'RU';
   const country = findCompanyCountry(form.country_code);
   const isKnownCountry = COMPANY_COUNTRIES.some((c) => c.code === form.country_code);
   const isLegal = form.company_type === COMPANY_TYPES.LEGAL;
+  const showRegistration = showOrg && (
+    isLegal || (form.company_type === COMPANY_TYPES.IP && ['RU', 'KZ', 'KG'].includes(form.country_code))
+  );
 
   const set = <K extends keyof FormState>(key: K, value: FormState[K]) =>
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -141,12 +157,16 @@ export const CustomerInfo: React.FC<CustomerInfoProps> = ({
     setForm((prev) => ({ ...prev, country_code: next.code, currency: next.currency }));
   };
 
-  const validate = (): string | null => {
+  const validateOrg = (): string | null => {
     if (!form.name.trim()) return t('nameRequired');
     if (!form.tax_number.trim()) return t('taxRequired', { label: country.taxLabel });
     if (!/^[A-Z]{2}$/.test(form.country_code)) return t('countryCodeError');
     if (isRu && !/^(\d{10}|\d{12})$/.test(form.tax_number)) return t('innError');
     if (form.duns && !/^\d{9}$/.test(form.duns)) return t('dunsError');
+    return null;
+  };
+
+  const validateBank = (): string | null => {
     const iban = form.iban.replace(/\s+/g, '').toUpperCase();
     if (iban && !IBAN_RE.test(iban)) return t('ibanError');
     const swift = form.swift_bic.replace(/\s+/g, '').toUpperCase();
@@ -156,21 +176,47 @@ export const CustomerInfo: React.FC<CustomerInfoProps> = ({
     return null;
   };
 
+  const validate = (): string | null => {
+    if (showOrg) {
+      const orgError = validateOrg();
+      if (orgError) return orgError;
+    } else if (showBank) {
+      const orgError = validateOrg();
+      if (orgError) return t('orgCardHint');
+    }
+    if (showBank) {
+      const bankError = validateBank();
+      if (bankError) return bankError;
+    }
+    return null;
+  };
+
   const handleSave = async () => {
     const error = validate();
     if (error) {
       toast.error(error);
       return;
     }
-    await onSave(
-      toSetCompanyPayload({
+    setSaving(true);
+    try {
+      const payload = toSetCompanyPayload({
         ...form,
         guid: companyData?.guid,
         tax_number_2: isRu && !isLegal ? '' : form.tax_number_2,
         payout_type: companyData?.payout_type,
         card_number_mask: companyData?.card_number_mask,
-      })
-    );
+      });
+      await onSave({
+        ...payload,
+        ...(registration?.file ? { registration } : {}),
+        ...(bankDocument?.file ? { bank_document: bankDocument } : {}),
+      });
+      onSaved?.();
+    } catch {
+      // ошибка уже показана в onSave
+    } finally {
+      setSaving(false);
+    }
   };
 
   const text = (
@@ -196,6 +242,7 @@ export const CustomerInfo: React.FC<CustomerInfoProps> = ({
       {consentSlot}
 
       <div className={styles.formFields}>
+        {showOrg && (<>
         <div className={styles.fieldRow}>
           <div className={styles.field}>
             <label className={styles.label}>{t('country')}</label>
@@ -227,6 +274,26 @@ export const CustomerInfo: React.FC<CustomerInfoProps> = ({
             </select>
           </div>
         </div>
+
+        {showRegistration && (
+          <CompanyRegistrationUpload
+            country={form.country_code || 'RU'}
+            kind={isLegal ? 'legal' : 'sole'}
+            registration={registration}
+            onRegistration={setRegistration}
+            onFill={(fields) => {
+              setForm((prev) => ({
+                ...prev,
+                ...(fields.name ? { name: fields.name } : {}),
+                ...(fields.short_name ? { short_name: fields.short_name } : {}),
+                ...(fields.inn ? { tax_number: fields.inn } : {}),
+                ...(isRu && isLegal && fields.kpp ? { tax_number_2: fields.kpp } : {}),
+                ...(fields.ogrn ? { reg_number: fields.ogrn } : {}),
+                ...(fields.address ? { address: fields.address } : {}),
+              }));
+            }}
+          />
+        )}
 
         <div className={styles.fieldRow}>
           {!isKnownCountry
@@ -300,9 +367,38 @@ export const CustomerInfo: React.FC<CustomerInfoProps> = ({
           {text('phone', t('phone', { ns: 'drivers' }), { placeholder: '+7…', inputMode: 'tel' })}
           {text('email', 'Email', { placeholder: 'mail@company.com', inputMode: 'email' })}
         </div>
+        </>)}
 
+        {showBank && (
         <div className={styles.sectionDivider}>
           <p className={styles.sectionLabel}>{t('bankDetails')}</p>
+          <BankDetailsUpload
+            country={form.country_code || 'RU'}
+            bankDocument={bankDocument}
+            onBankDocument={setBankDocument}
+            onFill={(fields) => {
+              if (!isRu && (fields.intermediary_name || fields.intermediary_swift || fields.intermediary_account)) {
+                setShowIntermediary(true);
+              }
+              setForm((prev) => ({
+                ...prev,
+                ...(isRu && fields.bik ? { local_bank_code: fields.bik } : {}),
+                ...(fields.bank_name ? { bank_name: fields.bank_name } : {}),
+                ...(isRu && fields.corr_account ? { intermediary_bank_account: fields.corr_account } : {}),
+                ...(isRu && fields.account ? { bank_account: fields.account } : {}),
+                ...(!isRu && fields.beneficiary ? { bank_beneficiary_name: fields.beneficiary } : {}),
+                ...(!isRu && fields.bank_country ? { bank_country_code: fields.bank_country } : {}),
+                ...(!isRu && fields.bank_address ? { bank_address: fields.bank_address } : {}),
+                ...(!isRu && fields.iban ? { iban: fields.iban } : {}),
+                ...(!isRu && fields.account ? { bank_account: fields.account } : {}),
+                ...(!isRu && fields.swift ? { swift_bic: fields.swift } : {}),
+                ...(!isRu && fields.local_bank_code ? { local_bank_code: fields.local_bank_code } : {}),
+                ...(!isRu && fields.intermediary_name ? { intermediary_bank_name: fields.intermediary_name } : {}),
+                ...(!isRu && fields.intermediary_swift ? { intermediary_bank_swift: fields.intermediary_swift } : {}),
+                ...(!isRu && fields.intermediary_account ? { intermediary_bank_account: fields.intermediary_account } : {}),
+              }));
+            }}
+          />
           <div className={styles.formFields}>
             {isRu ? (
               <>
@@ -354,12 +450,13 @@ export const CustomerInfo: React.FC<CustomerInfoProps> = ({
             )}
           </div>
         </div>
+        )}
       </div>
 
       <div className={styles.cardFooter}>
         {footerSlot}
-        <IonButton color="primary" className={styles.saveBtn} onClick={handleSave}>
-          {t('saveOrg')}
+        <IonButton color="primary" className={styles.saveBtn} onClick={() => void handleSave()} disabled={saving}>
+          {section === 'bank' ? t('saveBank') : t('saveOrg')}
         </IonButton>
       </div>
     </>

@@ -93,7 +93,7 @@
 .done .dot {
   background: var(--gvr-primary, #2b5adc);
   border-color: var(--gvr-primary, #2b5adc);
-  color: #fff;
+  color: var(--gvr-primary-ink, #042216);
 }
 
 .active .dot {

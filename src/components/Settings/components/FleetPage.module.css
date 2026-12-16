@@ -54,7 +54,7 @@
   border: none;
   border-radius: 12px;
   background: var(--gvr-primary, #2b5adc);
-  color: #fff;
+  color: var(--gvr-primary-ink, #042216);
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;

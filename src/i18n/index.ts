@@ -2,13 +2,15 @@ import i18n from 'i18next'
 import { initReactI18next } from 'react-i18next'
 
 export const LOCALE_STORAGE_KEY = 'gvrs.lang'
-export const APP_LOCALES = ['ru', 'en', 'zh'] as const
+export const APP_LOCALES = ['ru', 'en', 'zh', 'kk', 'ky'] as const
 export type AppLocale = (typeof APP_LOCALES)[number]
 
 export const LOCALE_SHORT: Record<AppLocale, string> = {
   ru: 'RU',
   en: 'EN',
   zh: '中文',
+  kk: 'ҚАЗ',
+  ky: 'КЫР',
 }
 
 const NAMESPACES = [
@@ -27,7 +29,17 @@ const NAMESPACES = [
 ] as const
 
 function isLocale(value: string | null): value is AppLocale {
-  return value === 'ru' || value === 'en' || value === 'zh'
+  return value === 'ru' || value === 'en' || value === 'zh' || value === 'kk' || value === 'ky'
+}
+
+function localeOf(value: string): AppLocale | null {
+  const code = value.toLowerCase()
+  if (code.startsWith('zh')) return 'zh'
+  if (code.startsWith('kk')) return 'kk'
+  if (code.startsWith('ky')) return 'ky'
+  if (code.startsWith('en')) return 'en'
+  if (code.startsWith('ru')) return 'ru'
+  return null
 }
 
 export function detectLocale(): AppLocale {
@@ -38,27 +50,38 @@ export function detectLocale(): AppLocale {
     /* ignore */
   }
   const nav = (typeof navigator !== 'undefined' ? navigator.language : '').toLowerCase()
-  if (nav.startsWith('zh')) return 'zh'
-  if (nav.startsWith('en')) return 'en'
-  return 'ru'
+  return localeOf(nav) ?? 'ru'
+}
+
+export function appLocale(locale = i18n.isInitialized ? i18n.language : detectLocale()): AppLocale {
+  return localeOf(locale) ?? 'ru'
 }
 
 export function htmlLang(locale: string): string {
-  if (locale.startsWith('zh')) return 'zh-CN'
-  if (locale.startsWith('en')) return 'en'
+  const code = localeOf(locale) ?? 'ru'
+  if (code === 'zh') return 'zh-CN'
+  if (code === 'kk') return 'kk'
+  if (code === 'ky') return 'ky'
+  if (code === 'en') return 'en'
   return 'ru'
 }
 
 export function intlLocale(locale = i18n.language): string {
-  if (locale.startsWith('zh')) return 'zh-CN'
-  if (locale.startsWith('en')) return 'en-US'
+  const code = localeOf(locale) ?? 'ru'
+  if (code === 'zh') return 'zh-CN'
+  if (code === 'kk') return 'kk-KZ'
+  if (code === 'ky') return 'ky-KG'
+  if (code === 'en') return 'en-US'
   return 'ru-RU'
 }
 
 /** Код языка для Google Maps / Places */
 export function mapLanguage(locale = i18n.language): string {
-  if (locale.startsWith('zh')) return 'zh-CN'
-  if (locale.startsWith('en')) return 'en'
+  const code = localeOf(locale) ?? 'ru'
+  if (code === 'zh') return 'zh-CN'
+  if (code === 'kk') return 'kk'
+  if (code === 'ky') return 'ky'
+  if (code === 'en') return 'en'
   return 'ru'
 }
 
@@ -80,6 +103,8 @@ const localeLoaders: Record<AppLocale, () => Promise<{ default: LocaleBundle }>>
   ru: () => import('./locales/ru.json'),
   en: () => import('./locales/en.json'),
   zh: () => import('./locales/zh.json'),
+  kk: () => import('./locales/kk.json'),
+  ky: () => import('./locales/ky.json'),
 }
 
 const localeCache = new Map<AppLocale, LocaleBundle>()
@@ -122,11 +147,9 @@ export async function setAppLocale(locale: AppLocale) {
   await ensureLocale(locale)
   if (i18n.language !== locale) {
     await i18n.changeLanguage(locale)
-  } else {
-    applyDocumentLocale(locale)
-    return
   }
   applyDocumentLocale(locale)
+  void import('../services/socketService').then((mod) => mod.default.syncLocale())
 }
 
 i18n.on('languageChanged', (lng) => applyDocumentLocale(lng))

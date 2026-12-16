@@ -72,7 +72,7 @@
 
 .big-save-button {
   background: var(--main-color);
-  color: white;
+  color: var(--gvr-primary-ink, #042216);
   border: none;
   border-radius: 8px;
   padding: 1rem 2rem;

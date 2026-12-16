@@ -43,7 +43,7 @@
   border: none;
   border-radius: var(--gvr-radius);
   background: var(--gvr-primary);
-  color: #fff;
+  color: var(--gvr-primary-ink, #042216);
   font-size: 14px;
   font-weight: 650;
   cursor: pointer;

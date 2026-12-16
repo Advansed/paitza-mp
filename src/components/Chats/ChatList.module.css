@@ -113,7 +113,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
+  color: var(--gvr-primary-ink, #042216);
   font-weight: 700;
   font-size: 15px;
 }
@@ -191,7 +191,7 @@
   width: 20px;
   height: 20px;
   background: var(--gvr-primary, #2b5adc);
-  color: #fff;
+  color: var(--gvr-primary-ink, #042216);
   border-radius: 50%;
   display: inline-flex;
   align-items: center;

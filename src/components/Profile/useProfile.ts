@@ -7,7 +7,7 @@ import { useTransportStore, transportActions, TransportData } from '../../Store/
 
 
 export const useProfile = () => {
-  const { setUser, token, user_type, image, name, phone, email } = useLoginStore()
+  const { setUser, token, user_type, image, name, phone, email, birth_date } = useLoginStore()
   const toast = useToast()
   const { isConnected, emit, once } = useSocket()
   
@@ -78,7 +78,11 @@ export const useProfile = () => {
 
         companyActions.setSaving(true)
 
-        const payload = toSetCompanyPayload(companyData)
+        const payload = {
+          ...toSetCompanyPayload(companyData),
+          ...(companyData.registration?.file ? { registration: companyData.registration } : {}),
+          ...(companyData.bank_document?.file ? { bank_document: companyData.bank_document } : {}),
+        }
         const handleOnce = (response: { success: boolean; data?: CompanyData; message?: string; guid?: string }) => {
           clearTimeout(timeoutId)
           companyActions.setSaving(false)
@@ -165,6 +169,7 @@ export const useProfile = () => {
     , name
     , phone
     , email
+    , birthDate: birth_date
     , companyData
     , isCompanyLoading
     , isCompanySaving

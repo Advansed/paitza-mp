@@ -27,6 +27,12 @@ export interface PassportData {
   /** Временная signed-ссылка для просмотра (только UI, не сохранять) */
   main_photo_url?: string
   reg_photo_url?: string
+  documents?: Array<{
+    type?: string
+    file?: string
+    fullName?: string | null
+    country?: string | null
+  }>
   isVerified?: boolean
   createdDate?: string
   updatedDate?: string

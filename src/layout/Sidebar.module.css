@@ -23,6 +23,14 @@
   align-items: center;
   gap: 12px;
   padding: 4px 10px 24px;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  border-radius: 12px;
+}
+
+.brand:hover .brandTitle {
+  color: var(--gvr-primary);
 }
 
 .logoMark {
@@ -30,7 +38,7 @@
   height: 40px;
   border-radius: 50%;
   background: var(--gvr-primary);
-  color: #fff;
+  color: var(--gvr-primary-ink);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -94,7 +102,7 @@
   gap: 12px;
   padding: 10px 14px;
   border-radius: var(--gvr-radius, 12px);
-  color: #374151;
+  color: var(--gvr-text-secondary);
   text-decoration: none;
   font-size: 14px;
   font-weight: 500;
@@ -104,7 +112,7 @@
 
 .navIcon {
   flex-shrink: 0;
-  color: #4b5563;
+  color: var(--gvr-text-muted);
   transition: color 0.15s ease;
 }
 
@@ -114,22 +122,22 @@
 }
 
 .navItem:hover {
-  background: var(--gvr-bg, #f0f3f8);
-  color: var(--gvr-text, #1a1f2e);
+  background: var(--gvr-primary-soft);
+  color: var(--gvr-text);
 }
 
 .navItem:hover .navIcon {
-  color: var(--gvr-text, #1a1f2e);
+  color: var(--gvr-text);
 }
 
 .navItem.active {
-  background: var(--gvr-primary-soft, #e8eefc);
-  color: var(--gvr-primary, #2b5adc);
-  font-weight: 600;
+  background: var(--gvr-primary);
+  color: var(--gvr-primary-ink);
+  font-weight: 700;
 }
 
 .navItem.active .navIcon {
-  color: var(--gvr-primary, #2b5adc);
+  color: var(--gvr-primary-ink);
 }
 
 .activeDot {
@@ -137,7 +145,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--gvr-primary, #2b5adc);
+  background: var(--gvr-primary-ink);
   flex-shrink: 0;
 }
 
@@ -172,7 +180,7 @@
   height: 40px;
   border-radius: 50%;
   background: var(--gvr-primary);
-  color: #fff;
+  color: var(--gvr-primary-ink);
   font-weight: 650;
   font-size: 15px;
   display: flex;

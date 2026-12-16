@@ -8,10 +8,12 @@ import { privacyDocument, privacyLocale } from './privacyContent'
 import { PrivacyDocument } from './PrivacyDocument'
 import styles from './PrivacyPage.module.css'
 
-const BACK: Record<'ru' | 'en' | 'zh', string> = {
+const BACK: Record<'ru' | 'en' | 'zh' | 'kk' | 'ky', string> = {
   ru: 'На главную',
   en: 'Back to home',
   zh: '返回首页',
+  kk: 'Басты бетке',
+  ky: 'Башкы бетке',
 }
 
 export const PrivacyPage: React.FC = () => {

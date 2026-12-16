@@ -36,10 +36,10 @@
 }
 
 .statHero {
-  background: var(--gvr-primary, #2b5adc);
+  background: var(--gvr-primary, #2ee59a);
   border-color: transparent;
-  color: #fff;
-  box-shadow: 0 12px 28px rgba(43, 90, 220, 0.28);
+  color: var(--gvr-primary-ink, #042216);
+  box-shadow: 0 12px 28px rgba(46, 229, 154, 0.18);
 }
 
 .statHead {
@@ -61,8 +61,8 @@
 }
 
 .statIconHero {
-  background: rgba(255, 255, 255, 0.18);
-  color: #fff;
+  background: rgba(4, 34, 22, 0.12);
+  color: var(--gvr-primary-ink, #042216);
 }
 
 .statIconGreen {
@@ -88,7 +88,7 @@
 
 .statHero .statLabel,
 .statHero .statSub {
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(4, 34, 22, 0.72);
 }
 
 .statValue {
@@ -100,7 +100,7 @@
 }
 
 .statHero .statValue {
-  color: #fff;
+  color: var(--gvr-primary-ink, #042216);
 }
 
 .balanceList {
@@ -120,7 +120,7 @@
   font-size: 22px;
   font-weight: 750;
   letter-spacing: -0.02em;
-  color: #fff;
+  color: var(--gvr-primary-ink, #042216);
 }
 
 .balanceCode {
@@ -189,13 +189,13 @@
 }
 
 .heroGhost {
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
+  border: 1px solid rgba(4, 34, 22, 0.28);
+  background: rgba(4, 34, 22, 0.08);
+  color: var(--gvr-primary-ink, #042216);
 }
 
 .heroGhost:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(4, 34, 22, 0.14);
 }
 
 .heroPrimary {

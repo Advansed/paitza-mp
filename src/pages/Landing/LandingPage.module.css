@@ -6,8 +6,14 @@
   overflow-x: hidden;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  background: #f7f9fc;
-  color: var(--gvr-text, #1a1f2e);
+  --ink: #e8f0f8;
+  --muted: #8ea3bb;
+  --line: rgba(140, 176, 204, 0.18);
+  --card: #122033;
+  --green: #2ee59a;
+  --green-ink: #042216;
+  background: #07111c;
+  color: var(--ink);
   font-family: var(--landing-font);
 }
 
@@ -20,9 +26,9 @@
 .header {
   position: relative;
   z-index: 2;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(7, 17, 28, 0.92);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(230, 235, 242, 0.9);
+  border-bottom: 1px solid var(--line);
 }
 
 .headerInner {
@@ -52,8 +58,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--gvr-primary, #2b5adc);
-  color: #fff;
+  background: var(--green);
+  color: var(--green-ink);
 }
 
 .brandLogo {
@@ -157,9 +163,9 @@
 }
 
 .btnGhost {
-  background: #fff;
-  border-color: var(--gvr-border-strong, #d0d7e2);
-  color: var(--gvr-text, #1a1f2e);
+  background: var(--card);
+  border-color: var(--line);
+  color: var(--ink);
 }
 
 .btnGhost:hover {
@@ -175,8 +181,8 @@
 
 .btnPrimary,
 .ctaPrimary {
-  background: var(--gvr-primary, #2b5adc);
-  color: #fff;
+  background: var(--green);
+  color: var(--green-ink);
 }
 
 .btnPrimary:hover,
@@ -363,11 +369,11 @@
 }
 
 .metricsLink:hover {
-  color: #9db4ff;
+  color: var(--green);
 }
 
 .about {
-  background: #fff;
+  background: var(--card);
   padding: 64px 20px 72px;
 }
 
@@ -435,7 +441,7 @@
 }
 
 .footerLink:hover {
-  color: #9db4ff;
+  color: var(--green);
 }
 
 .audienceGrid {
@@ -447,7 +453,7 @@
   padding: 22px 20px;
   border: 1px solid var(--gvr-border, #e6ebf2);
   border-radius: 18px;
-  background: #fff;
+  background: var(--card);
   box-shadow: var(--gvr-shadow-sm);
 }
 
@@ -482,11 +488,11 @@
 }
 
 .band {
-  background: #f7f9fc;
+  background: #07111c;
 }
 
 .bandAlt {
-  background: #fff;
+  background: var(--card);
 }
 
 .bandInner {
@@ -554,7 +560,7 @@
 }
 
 .footerContacts a:hover {
-  color: #9db4ff;
+  color: var(--green);
 }
 
 .footerCopy {
@@ -613,7 +619,7 @@
     align-items: stretch;
     gap: 0;
     padding: 8px 16px 16px;
-    background: #fff;
+    background: var(--card);
     border-bottom: 1px solid var(--gvr-border, #e6ebf2);
     box-shadow: 0 12px 28px rgba(26, 31, 46, 0.1);
   }

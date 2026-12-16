@@ -145,7 +145,7 @@
 .bidsPrimary {
   border: none;
   background: var(--gvr-primary, #2b5adc);
-  color: #fff;
+  color: var(--gvr-primary-ink, #042216);
 }
 
 .bidsGhost {
@@ -199,7 +199,7 @@
   border: none;
   border-radius: 14px;
   background: var(--gvr-primary, #2b5adc);
-  color: #fff;
+  color: var(--gvr-primary-ink, #042216);
   font-size: 16px;
   font-weight: 700;
   cursor: pointer;

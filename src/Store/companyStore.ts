@@ -58,6 +58,38 @@ export interface CompanyData {
   created_at?: string
   updated_at?: string
   files?: CompanyFile[]
+  registration?: {
+    file: string
+    fields: {
+      name: string | null
+      short_name: string | null
+      inn: string | null
+      kpp: string | null
+      ogrn: string | null
+      address: string | null
+      registration_date: string | null
+    } | null
+    uploadedAt: string
+  } | null
+  bank_document?: {
+    file: string
+    fields: {
+      bank_name: string | null
+      bik: string | null
+      account: string | null
+      corr_account: string | null
+      beneficiary: string | null
+      iban: string | null
+      swift: string | null
+      bank_country: string | null
+      bank_address: string | null
+      local_bank_code: string | null
+      intermediary_name: string | null
+      intermediary_swift: string | null
+      intermediary_account: string | null
+    } | null
+    uploadedAt: string
+  } | null
 
   /** Алиасы старой схемы для чтения (заполняет normalizeCompany) */
   inn?: string
@@ -95,7 +127,7 @@ export const COMPANY_TYPES = {
   PERSON: 2,
 } as const
 
-export type CompanyTypeLocale = 'ru' | 'en' | 'zh'
+export type CompanyTypeLocale = 'ru' | 'en' | 'zh' | 'kk' | 'ky'
 
 export type CompanyTypeLabel = {
   /** Русский канон (и fallback) */
@@ -103,6 +135,8 @@ export type CompanyTypeLabel = {
   ru: string
   en: string
   zh: string
+  kk: string
+  ky: string
 }
 
 export const COMPANY_TYPE_LABELS: Record<number, CompanyTypeLabel> = {
@@ -111,18 +145,24 @@ export const COMPANY_TYPE_LABELS: Record<number, CompanyTypeLabel> = {
     ru: 'Юридическое лицо',
     en: 'Legal entity',
     zh: '法人',
+    kk: 'Заңды тұлға',
+    ky: 'Юридикалык жак',
   },
   [COMPANY_TYPES.IP]: {
     name: 'Индивидуальный предприниматель',
     ru: 'Индивидуальный предприниматель',
     en: 'Sole proprietor',
     zh: '个体经营者',
+    kk: 'Жеке кәсіпкер',
+    ky: 'Жеке ишкер',
   },
   [COMPANY_TYPES.PERSON]: {
     name: 'Физлицо / самозанятый',
     ru: 'Физлицо / самозанятый',
     en: 'Individual / self-employed',
     zh: '个人 / 自雇',
+    kk: 'Жеке тұлға / өзін-өзі жұмыспен қамтыған',
+    ky: 'Жеке жак / өзүн өзү жумуш менен камсыз кылган',
   },
 }
 
@@ -130,6 +170,8 @@ export const COMPANY_TYPE_LABELS: Record<number, CompanyTypeLabel> = {
 export function companyTypeLocale(lang?: string | null): CompanyTypeLocale {
   const code = String(lang || '').toLowerCase()
   if (code.startsWith('zh')) return 'zh'
+  if (code.startsWith('kk')) return 'kk'
+  if (code.startsWith('ky')) return 'ky'
   if (code.startsWith('en')) return 'en'
   return 'ru'
 }

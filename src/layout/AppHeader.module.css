@@ -100,7 +100,7 @@
   border-radius: 50%;
   border: none;
   background: var(--gvr-primary);
-  color: #fff;
+  color: var(--gvr-primary-ink);
   font-weight: 600;
   font-size: 15px;
   cursor: pointer;

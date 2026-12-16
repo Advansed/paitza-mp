@@ -110,14 +110,14 @@ function MonthChart({ bars }: { bars: { key: string; label: string; value: numbe
     <svg className={walletStyles.chartSvg} viewBox={`0 0 ${width} ${height}`} role="img" aria-hidden>
       <defs>
         <linearGradient id="incomeArea" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#2b5adc" stopOpacity="0.28" />
-          <stop offset="100%" stopColor="#2b5adc" stopOpacity="0.02" />
+          <stop offset="0%" stopColor="#2ee59a" stopOpacity="0.28" />
+          <stop offset="100%" stopColor="#2ee59a" stopOpacity="0.02" />
         </linearGradient>
       </defs>
       <path d={area} fill="url(#incomeArea)" />
-      <path d={line} fill="none" stroke="#2b5adc" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+      <path d={line} fill="none" stroke="#2ee59a" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
       {points.map((p) => (
-        <circle key={p.key} cx={p.x} cy={p.y} r="3.5" fill="#fff" stroke="#2b5adc" strokeWidth="2" />
+        <circle key={p.key} cx={p.x} cy={p.y} r="3.5" fill="#07111c" stroke="#2ee59a" strokeWidth="2" />
       ))}
       {points.map((p) => (
         <text key={`${p.key}-l`} x={p.x} y={height - 8} textAnchor="middle" className={walletStyles.chartSvgLabel}>

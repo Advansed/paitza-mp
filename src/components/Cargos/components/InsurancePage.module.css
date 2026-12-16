@@ -309,7 +309,7 @@
   font-weight: 700;
   cursor: pointer;
   background: var(--gvr-primary, #2b5adc);
-  color: #fff;
+  color: var(--gvr-primary-ink, #042216);
   transition: background 0.15s ease;
 }
 
@@ -404,7 +404,7 @@
 
 .btnPrimary {
   background: var(--gvr-primary, #2b5adc);
-  color: #fff;
+  color: var(--gvr-primary-ink, #042216);
 }
 
 .btnPrimary:hover:not(:disabled) {

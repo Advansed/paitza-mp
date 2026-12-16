@@ -43,6 +43,9 @@ const MessageComponent = React.memo(({ message, isSent, userInitials, clickMessa
                             { message.message }
                         </div>
                     )}
+                    {!isSent && message.original ? (
+                        <div className="chat-original">{message.original}</div>
+                    ) : null}
                 </div>
             );
         }
@@ -50,6 +53,9 @@ const MessageComponent = React.memo(({ message, isSent, userInitials, clickMessa
         return (
             <div className="chat-message-text">
                 {message.message}
+                {!isSent && message.original ? (
+                    <div className="chat-original">{message.original}</div>
+                ) : null}
             </div>
         );
     };
