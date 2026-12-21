@@ -8,7 +8,7 @@
   border: 1px solid var(--gvr-border, #e6ebf2);
   border-radius: 16px;
   padding: 16px;
-  background: var(--gvr-surface, #fff);
+  background: var(--gvr-surface, var(--gvr-bg));
 }
 
 .formTitle {
@@ -51,7 +51,7 @@
   height: 44px;
   border: 1px solid transparent;
   border-radius: 12px;
-  background: #f0f3f8;
+  background: var(--gvr-bg);
   color: var(--gvr-text, #1a1f2e);
   font-size: 15px;
   font-weight: 600;
@@ -66,7 +66,7 @@
 .field input:focus {
   outline: none;
   border-color: var(--gvr-primary, #2b5adc);
-  background: #fff;
+  background: var(--gvr-bg);
 }
 
 .field input:disabled {
@@ -104,7 +104,7 @@
   display: flex;
   align-items: center;
   border-radius: 12px;
-  background: #f0f3f8;
+  background: var(--gvr-bg);
   color: var(--gvr-text, #1a1f2e);
   font-size: 15px;
   font-weight: 600;
@@ -216,7 +216,7 @@
 }
 
 .cancelBtn {
-  background: #fff;
+  background: var(--gvr-bg);
   color: #c62828;
   border: 1.5px solid #f0c4c4;
 }

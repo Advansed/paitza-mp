@@ -9,7 +9,7 @@
 .shell {
   display: flex;
   flex-direction: column;
-  background: #fff;
+  background: var(--gvr-bg);
 }
 
 .head {
@@ -42,7 +42,7 @@
   height: 36px;
   border: none;
   border-radius: 50%;
-  background: #f0f3f8;
+  background: var(--gvr-bg);
   color: var(--gvr-text-secondary, #5c6578);
   display: flex;
   align-items: center;
@@ -97,12 +97,12 @@
 
 .cancel {
   border: 1px solid var(--gvr-border-strong, #d0d7e2);
-  background: #fff;
+  background: var(--gvr-bg);
   color: var(--gvr-text, #1a1f2e);
 }
 
 .cancel:hover {
-  background: #f7f9fc;
+  background: var(--gvr-bg);
 }
 
 .submit {

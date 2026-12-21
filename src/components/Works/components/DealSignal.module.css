@@ -1,0 +1,243 @@
+.row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  align-self: stretch;
+  box-sizing: border-box;
+}
+
+.row > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.signal {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  border: 2px solid var(--edge);
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 46%),
+    var(--fill);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+    0 0 18px var(--glow);
+  color: #fff;
+  font: inherit;
+  text-align: left;
+  appearance: none;
+}
+
+button.signal {
+  cursor: pointer;
+}
+
+button.signal:hover {
+  filter: brightness(1.06);
+}
+
+.board {
+  padding: 10px 12px;
+}
+
+.board .pill {
+  max-width: 100%;
+  white-space: normal;
+}
+
+.signal.square {
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  width: 76px;
+  height: 76px;
+  max-width: 76px;
+  flex: 0 0 76px;
+  padding: 6px;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.square .icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+}
+
+.square .title {
+  font-size: 10px;
+  letter-spacing: 0;
+  line-height: 1.1;
+}
+
+.chip {
+  flex-wrap: wrap;
+  padding: 7px 10px 7px 7px;
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+    0 0 12px var(--glow);
+}
+
+.green {
+  --edge: #3dff9a;
+  --glow: rgba(46, 229, 154, 0.55);
+  --fill: linear-gradient(180deg, #1c8f58 0%, #063222 100%);
+  --title: #f3fff8;
+}
+
+.yellow {
+  --edge: #ffc14d;
+  --glow: rgba(255, 176, 32, 0.6);
+  --fill: linear-gradient(180deg, #c47a08 0%, #5a3204 100%);
+  --title: #fff4d2;
+}
+
+.red {
+  --edge: #ff5c5c;
+  --glow: rgba(255, 70, 70, 0.55);
+  --fill: linear-gradient(180deg, #c42323 0%, #4a0c0c 100%);
+  --title: #ffe4e4;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.28);
+  box-shadow:
+    inset 0 0 10px var(--glow),
+    0 0 12px var(--glow);
+}
+
+.chip .icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.title {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  color: var(--title);
+  overflow-wrap: anywhere;
+}
+
+.text {
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.25;
+  color: rgba(255, 255, 255, 0.92);
+  overflow-wrap: anywhere;
+}
+
+.chip .title {
+  font-size: 11px;
+}
+
+.chip .text {
+  font-size: 11px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.chip .copy {
+  flex: 1 1 0;
+}
+
+.chip .pill {
+  flex: 1 1 100%;
+  margin-top: 2px;
+  margin-left: 0;
+  justify-content: center;
+  white-space: normal;
+  text-align: center;
+}
+
+.row .signal {
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 8px 6px;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.row .icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+}
+
+.row .copy {
+  align-items: center;
+  width: 100%;
+}
+
+.row .title {
+  font-size: 11px;
+  letter-spacing: 0;
+}
+
+.row .text {
+  font-size: 10px;
+}
+
+.row .pill {
+  align-self: center;
+  max-width: 100%;
+  margin-top: 4px;
+  padding: 2px 6px;
+  font-size: 9px;
+  white-space: normal;
+  text-align: center;
+  justify-content: center;
+}
+
+.on {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.14) inset,
+    0 0 26px var(--glow);
+}
+
+.dim {
+  filter: saturate(0.45) brightness(0.68);
+}

@@ -4,6 +4,8 @@ import { List, Map, RefreshCw, SlidersHorizontal } from 'lucide-react';
 import { WorkInfo, WorkStatus } from '../types';
 import { WorkCard } from './WorkCard';
 import { normalizeWorkStatus } from '../statusFlow';
+import { getPaymentLevel, type PaymentLevel } from '../feedFormat';
+import { DealSignalFilters } from './DealSignal';
 import { intlLocale } from '../../../i18n';
 import { FeedRoutesMap } from '../../Maps/FeedRoutesMap';
 import { ordersToFeedRoutes } from '../../Maps/mockFeedRoutes';
@@ -73,6 +75,7 @@ const WorksListInner: React.FC<WorksListProps> = ({
   const resolvedEmptyTitle = emptyTitle || t('emptyAllTitle');
   const resolvedEmptyHint = emptyHint || t('emptyAllHint');
   const [filter, setFilter] = useState<FilterId>('all');
+  const [safety, setSafety] = useState<PaymentLevel | null>(null);
   const [view, setView] = useState<'list' | 'map'>('list');
   const [updatedAt, setUpdatedAt] = useState(() => Date.now());
   const [refreshing, setRefreshing] = useState(false);
@@ -81,9 +84,13 @@ const WorksListInner: React.FC<WorksListProps> = ({
   const visible = useMemo(
     () =>
       variant === 'feed'
-        ? works.filter((work) => matchesFilter(normalizeWorkStatus(work.status), filter))
+        ? works.filter((work) => {
+            if (!matchesFilter(normalizeWorkStatus(work.status), filter)) return false;
+            if (safety && getPaymentLevel(work) !== safety) return false;
+            return true;
+          })
         : works,
-    [works, filter, variant]
+    [works, filter, variant, safety]
   );
 
   const mapRoutes = useMemo(() => ordersToFeedRoutes(visible), [visible]);
@@ -218,21 +225,7 @@ const WorksListInner: React.FC<WorksListProps> = ({
         </>
       ) : (
         <>
-          <div className={styles.legend} aria-label={t('legend')}>
-            <span className={styles.legendTitle}>{t('legend')}</span>
-            <span className={styles.legendItem}>
-              <span className={`${styles.legendDot} ${styles.dotFull}`} />
-              {t('payFull')}
-            </span>
-            <span className={styles.legendItem}>
-              <span className={`${styles.legendDot} ${styles.dotPartial}`} />
-              {t('payPartial')}
-            </span>
-            <span className={styles.legendItem}>
-              <span className={`${styles.legendDot} ${styles.dotNone}`} />
-              {t('payNone')}
-            </span>
-          </div>
+          <DealSignalFilters value={safety} onChange={setSafety} />
 
           <div className={styles.toolbar}>
             <div className={styles.tabs} role="tablist" aria-label={t('filterLabel')}>

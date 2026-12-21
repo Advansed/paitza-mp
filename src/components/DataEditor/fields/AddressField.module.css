@@ -6,7 +6,7 @@
   display: block;
   margin-bottom: 5px;
   font-weight: bold;
-  color: #555;
+  color: var(--gvr-text);
 }
 
 .input {
@@ -73,7 +73,7 @@
   flex-direction: column;
   width: min(720px, 100%);
   height: min(480px, 80vh);
-  background: #fff;
+  background: var(--gvr-bg);
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 16px 40px rgba(26, 31, 46, 0.2);
@@ -96,7 +96,7 @@
   margin: 0;
   font-size: 15px;
   font-weight: 700;
-  color: #1a1f2e;
+  color: var(--gvr-text);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -118,7 +118,7 @@
   border: none;
   border-radius: 10px;
   background: transparent;
-  color: #1a1f2e;
+  color: var(--gvr-text);
   cursor: pointer;
 }
 

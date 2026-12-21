@@ -43,6 +43,7 @@ const FinancePage = lazy(() => import('./pages/RoutePages').then((m) => ({ defau
 const ProfileRoutePage = lazy(() => import('./pages/RoutePages').then((m) => ({ default: m.ProfileRoutePage })));
 const SettingsRoutePage = lazy(() => import('./pages/RoutePages').then((m) => ({ default: m.SettingsRoutePage })));
 const VehiclesPage = lazy(() => import('./pages/RoutePages').then((m) => ({ default: m.VehiclesPage })));
+const FreshRoutes = lazy(() => import('./fresh/FreshRoutes').then((m) => ({ default: m.FreshRoutes })));
 
 setupIonicReact({
   mode: 'ios',
@@ -165,9 +166,18 @@ const AppContent: React.FC = () => {
   return (
     <IonReactRouter>
       <PushNavigator />
-      <ServerConnectionGuard>
-        {auth ? <AuthedRoutes /> : <GuestRoutes />}
-      </ServerConnectionGuard>
+      <Switch>
+        <Route path="/fresh">
+          <Suspense fallback={null}>
+            <FreshRoutes />
+          </Suspense>
+        </Route>
+        <Route>
+          <ServerConnectionGuard>
+            {auth ? <AuthedRoutes /> : <GuestRoutes />}
+          </ServerConnectionGuard>
+        </Route>
+      </Switch>
     </IonReactRouter>
   );
 };

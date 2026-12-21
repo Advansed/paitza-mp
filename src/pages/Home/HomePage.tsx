@@ -24,6 +24,7 @@ import { useCompanyData } from '../../Store/companyStore';
 import { useAccountData } from '../../Store/accountStore';
 import { isExecutorRole } from '../../Store/roles';
 import { PanelFrame } from '../../layout/PanelFrame';
+import { FreshHomeBanner } from '../../fresh/FreshHomeBanner';
 import styles from './HomePage.module.css';
 
 type ActivityItem = {
@@ -158,6 +159,8 @@ export const HomePage: React.FC = () => {
             <div className={styles.statSub}>{reviewHint}</div>
           </div>
         </div>
+
+        <FreshHomeBanner />
 
         <div className={styles.grid}>
           <section className={styles.card}>

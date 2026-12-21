@@ -19,7 +19,7 @@
 }
 
 .showAgreementContent {
-  background: white;
+  background: var(--gvr-bg);
   border-radius: 12px;
   max-width: 90vw;
   max-height: 85vh;
@@ -37,7 +37,7 @@
   position: absolute;
   top: 15px;
   right: 20px;
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--gvr-bg);
   border: none;
   border-radius: 50%;
   width: 32px;
@@ -45,7 +45,7 @@
   font-size: 18px;
   font-weight: bold;
   cursor: pointer;
-  color: #333;
+  color: var(--gvr-text);
   z-index: 10001;
   display: flex;
   align-items: center;
@@ -55,8 +55,8 @@
 }
 
 .showAgreementCloseBtn:hover {
-  background: rgba(255, 255, 255, 1);
-  color: #000;
+  background: var(--gvr-bg);
+  color: var(--gvr-text);
   transform: scale(1.1);
 }
 

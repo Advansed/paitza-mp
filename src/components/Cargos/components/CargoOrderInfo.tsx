@@ -14,7 +14,6 @@ import { CargoInfo } from '../../../Store/cargoStore';
 import { formatters } from '../../../utils/utils';
 import {
   getPaymentLevel,
-  PAYMENT_LABEL,
   publishedDateTime,
   resolvePublishedAt,
   shortDate,
@@ -25,6 +24,7 @@ import {
   resolveCargoProgressStatus,
 } from '../cargoStatusFlow';
 import { useAppPlan } from '../../../plan';
+import { DealSignal } from '../../Works/components/DealSignal';
 import styles from './CargoOrderInfo.module.css';
 
 type CargoOrderInfoProps = {
@@ -85,14 +85,9 @@ export const CargoOrderInfo: React.FC<CargoOrderInfoProps> = ({ cargo, onMapClic
 
         <div className={styles.topRight}>
           <p className={styles.price}>{formatters.currency(cargo.price, cargo.currency)}</p>
-          {!basic && (
-            <span className={`${styles.escrowBadge} ${styles[`escrow_${payment}`]}`}>
-              <span className={styles.escrowDot} />
-              {PAYMENT_LABEL[payment]}
-            </span>
-          )}
         </div>
       </div>
+      {!basic && <DealSignal level={payment} layout="chip" className={styles.signal} />}
 
       <div className={styles.chips}>
         {publishedLabel && (

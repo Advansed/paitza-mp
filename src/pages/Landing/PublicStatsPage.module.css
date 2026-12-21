@@ -117,11 +117,11 @@
 }
 
 .band {
-  background: #f7f9fc;
+  background: var(--gvr-bg);
 }
 
 .bandAlt {
-  background: #fff;
+  background: var(--gvr-bg);
 }
 
 .card {
@@ -130,7 +130,7 @@
   padding: 22px 20px 20px;
   border: 1px solid var(--gvr-border, #e6ebf2);
   border-radius: 18px;
-  background: #fff;
+  background: var(--gvr-bg);
   box-shadow: var(--gvr-shadow-sm);
 }
 
@@ -256,7 +256,7 @@
   font-family: var(--landing-display, 'Sora', 'Manrope', sans-serif);
   font-size: 22px;
   letter-spacing: -0.02em;
-  color: #152038;
+  color: var(--gvr-text);
 }
 
 .moneyTotals span {

@@ -71,7 +71,7 @@
 }
 
 .workCard {
-  background-color: white;
+  background-color: var(--gvr-bg);
   border: 1px solid silver;
   border-radius: 8px;
   padding: 0.75em 0.5em;
@@ -232,13 +232,13 @@
 
 .routeLabel {
   font-size: 0.8em;
-  color: #666;
+  color: var(--gvr-text-muted);
 }
 
 .routeCity {
   font-size: 0.9em;
   font-weight: 600;
-  color: #333;
+  color: var(--gvr-text);
 }
 
 .routeIcon {
@@ -257,7 +257,7 @@
 .routeRight {
   text-align: right;
   font-size: 0.8em;
-  color: #666;
+  color: var(--gvr-text-muted);
   flex-shrink: 0;
 }
 
@@ -268,7 +268,7 @@
 .routeDateValue {
   display: block;
   font-weight: 600;
-  color: #333;
+  color: var(--gvr-text);
 }
 
 .cargoDetails {
@@ -280,7 +280,7 @@
 .cargoDetailsTitle {
   font-size: 0.85em;
   font-weight: 600;
-  color: #333;
+  color: var(--gvr-text);
   margin-bottom: 0.4em;
 }
 
@@ -293,17 +293,17 @@
 
 .cargoDetailItem {
   font-size: 0.8em;
-  color: #666;
+  color: var(--gvr-text-muted);
 }
 
 .cargoDetailValue {
   font-weight: 600;
-  color: #333;
+  color: var(--gvr-text);
 }
 
 .cargoDescription {
   font-size: 0.8em;
-  color: #666;
+  color: var(--gvr-text-muted);
   line-height: 1.4;
   margin-top: 0.4em;
 }
@@ -331,7 +331,7 @@
 
 .idText {
   font-size: 0.85em;
-  color: #333;
+  color: var(--gvr-text);
   font-weight: 500;
   white-space: nowrap;
   flex-shrink: 0;
@@ -382,12 +382,12 @@
   gap: 14px;
   width: 100%;
   text-align: left;
-  padding: 16px 18px 16px 12px;
+  padding: 16px 18px;
   border: 1px solid var(--gvr-border, #e6ebf2);
   border-radius: var(--gvr-radius-lg, 16px);
   box-shadow: var(--gvr-shadow-sm, 0 1px 2px rgba(26, 31, 46, 0.05));
   cursor: pointer;
-  background: var(--gvr-surface, #fff);
+  background: var(--gvr-surface, var(--gvr-bg));
   font: inherit;
   appearance: none;
   color: inherit;
@@ -413,7 +413,7 @@
   width: 18px;
   padding: 8px 0;
   border-radius: 999px;
-  background: #eef1f6;
+  background: var(--gvr-bg);
   align-self: stretch;
 }
 
@@ -666,6 +666,46 @@
   margin-left: auto;
   font-weight: 600;
   color: var(--gvr-primary, #2b5adc);
+}
+
+.signalHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.signalFacts {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+
+.signalLine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.signalPrice {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--gvr-text, #1a1f2e);
+}
+
+.signalMeta {
+  font-size: 12px;
+  line-height: 1.25;
+  color: var(--gvr-text-muted, #8b93a7);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 @media (max-width: 560px) {

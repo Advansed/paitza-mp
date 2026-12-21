@@ -13,7 +13,7 @@
 
 .cr-card {
     /* Убраны боковые отступы */
-    background-color: white;
+    background-color: var(--gvr-bg);
     border: 1px solid silver;
     border-radius: 5px;
     padding: 0.5em;
@@ -21,7 +21,7 @@
 
 .c-card {
     /* Убраны боковые отступы */
-    background-color: white;
+    background-color: var(--gvr-bg);
     border: 1px solid silver;
     border-radius: 5px;
     padding: 0.5em;
@@ -41,7 +41,7 @@
     padding: 0.5em;
     background-color: #BAD3FA;
     border-radius: 5px;
-    color: black;
+    color: var(--gvr-text);
 }
 
 .cr-button-1 {
@@ -267,7 +267,7 @@
 
 /* Цвета */
 .cl-black {
-    color: black;
+    color: var(--gvr-text);
 }
 
 .cl-gray {

@@ -6,7 +6,7 @@
 }
 
 .toolbar {
-  --background: #ffffff;
+  --background: var(--gvr-bg);
   --border-color: #e0e0e0;
   min-height: 56px;
 }
@@ -41,8 +41,8 @@
   min-height: 297mm;
   box-sizing: border-box;
   flex-shrink: 0;
-  background: #fff;
-  color: #111;
+  background: var(--gvr-bg);
+  color: var(--gvr-text);
   padding: 14mm 12mm;
   box-shadow: 0 8px 28px rgba(26, 31, 46, 0.12);
   font-family: 'Times New Roman', Times, serif;
@@ -73,7 +73,7 @@
 
 .bankLabel {
   font-size: 10px;
-  color: #444;
+  color: var(--gvr-text-muted);
   margin-bottom: 2px;
 }
 
@@ -239,7 +239,7 @@
   }
 
   .content {
-    --background: #fff;
+    --background: var(--gvr-bg);
   }
 
   .page {

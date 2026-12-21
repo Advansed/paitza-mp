@@ -1,10 +1,10 @@
 .container {
   min-height: 100vh;
-  background-color: #f9fafb;
+  background-color: var(--gvr-bg);
 }
 
 .header {
-  background-color: white;
+  background-color: var(--gvr-bg);
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   padding: 12px 16px;
   display: flex;
@@ -14,14 +14,14 @@
 .backIcon {
   width: 24px;
   height: 24px;
-  color: #4b5563;
+  color: var(--gvr-text-muted);
   margin-right: 12px;
 }
 
 .headerTitle {
   font-size: 18px;
   font-weight: 600;
-  color: #111827;
+  color: var(--gvr-text);
   margin: 0;
 }
 
@@ -32,7 +32,7 @@
 }
 
 .card {
-  background-color: white;
+  background-color: var(--gvr-bg);
   border-radius: 8px;
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   padding: 24px;
@@ -42,12 +42,12 @@
 .sectionTitle {
   font-size: 20px;
   font-weight: bold;
-  color: #111827;
+  color: var(--gvr-text);
   margin-bottom: 16px;
 }
 
 .textContent {
-  color: #374151;
+  color: var(--gvr-text);
   font-size: 14px;
   line-height: 1.6;
 }
@@ -57,7 +57,7 @@
 }
 
 .textParagraph {
-  color: #374151;
+  color: var(--gvr-text);
   font-size: 14px;
   line-height: 1.6;
 }
@@ -70,19 +70,19 @@
 }
 
 .termItem {
-  background-color: #f9fafb;
+  background-color: var(--gvr-bg);
   padding: 12px;
   border-radius: 6px;
 }
 
 .termTitle {
   font-weight: 600;
-  color: #111827;
+  color: var(--gvr-text);
   margin-bottom: 4px;
 }
 
 .termDescription {
-  color: #374151;
+  color: var(--gvr-text);
 }
 
 .tableContainer {
@@ -97,7 +97,7 @@
 }
 
 .tableHeader {
-  background-color: #f3f4f6;
+  background-color: var(--gvr-bg);
 }
 
 .tableHeaderCell {
@@ -120,7 +120,7 @@
 }
 
 .tableFooter {
-  color: #374151;
+  color: var(--gvr-text);
   font-size: 14px;
   line-height: 1.6;
   margin-top: 16px;
@@ -144,7 +144,7 @@
 }
 
 .listContainer {
-  color: #374151;
+  color: var(--gvr-text);
   font-size: 14px;
 }
 
@@ -170,7 +170,7 @@
 
 .checkboxText {
   font-size: 14px;
-  color: #374151;
+  color: var(--gvr-text);
 }
 
 .acceptButton {

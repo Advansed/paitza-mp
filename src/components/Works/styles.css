@@ -75,7 +75,7 @@
 }
 
 .work-card:hover {
-    background-color: #f8f9fa;
+    background-color: var(--gvr-bg);
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }

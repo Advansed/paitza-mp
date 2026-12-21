@@ -2,7 +2,7 @@
   margin: 1rem;
   border: 1px solid #e0e0e0;
   border-radius: 8px;
-  background: #fafafa;
+  background: var(--gvr-bg);
   overflow: hidden;
   box-shadow: 0 1px 3px rgba(0,0,0,0.1);
 }
@@ -17,7 +17,7 @@
 }
 
 .content {
-  background: white;
+  background: var(--gvr-bg);
   padding: 0.5rem 0;
 }
 
@@ -36,13 +36,13 @@
 }
 
 .agreementItem:hover {
-  background: linear-gradient(90deg, #f8f9ff 0%, #ffffff 100%);
+  background: var(--gvr-surface);
   transform: translateX(2px);
 }
 
 .agreementItem:active {
   transform: translateX(0px);
-  background: #f0f4ff;
+  background: var(--gvr-bg);
 }
 
 .checkbox {
@@ -65,7 +65,7 @@
 }
 
 .unchecked {
-  background: white;
+  background: var(--gvr-bg);
   border-color: #ddd;
 }
 
@@ -86,7 +86,7 @@
 .agreementText {
   flex: 1;
   font-size: 0.8rem;
-  color: #333;
+  color: var(--gvr-text);
   line-height: 1.4;
   font-weight: 500;
 }
@@ -131,7 +131,7 @@
 }
 
 .modalContent {
-  background: white;
+  background: var(--gvr-bg);
   border-radius: 8px;
   max-width: 90vw;
   max-height: 80vh;
@@ -149,10 +149,10 @@
   border: none;
   font-size: 24px;
   cursor: pointer;
-  color: #666;
+  color: var(--gvr-text-muted);
   z-index: 1001;
 }
 
 .closeBtn:hover {
-  color: #000;
+  color: var(--gvr-text);
 }

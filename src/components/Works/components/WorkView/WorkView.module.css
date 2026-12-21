@@ -150,17 +150,17 @@
 
 .bidsGhost {
   border: 1px solid var(--gvr-border, #e6ebf2);
-  background: #fff;
+  background: var(--gvr-bg);
   color: var(--gvr-text, #1a1f2e);
 }
 
 .bidsGhost:hover {
-  background: #f0f3f8;
+  background: var(--gvr-bg);
 }
 
 .bidsDanger {
   border: 1px solid #f0c4c4;
-  background: #fff;
+  background: var(--gvr-bg);
   color: #c62828;
 }
 
@@ -236,7 +236,7 @@
   justify-content: center;
   border: 1px solid var(--gvr-border-strong, #d0d7e2);
   border-radius: 14px;
-  background: var(--gvr-surface, #fff);
+  background: var(--gvr-surface, var(--gvr-bg));
   color: var(--gvr-text, #1a1f2e);
   cursor: pointer;
 }
@@ -266,7 +266,7 @@
   display: flex;
   flex-direction: column;
   max-height: 90vh;
-  background: #fff;
+  background: var(--gvr-bg);
 }
 
 .modalHead {
@@ -307,7 +307,7 @@
   height: 36px;
   border: none;
   border-radius: 50%;
-  background: #f0f3f8;
+  background: var(--gvr-bg);
   color: var(--gvr-text-secondary, #5c6578);
   display: flex;
   align-items: center;

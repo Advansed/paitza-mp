@@ -46,11 +46,11 @@
 }
 
 .auth-card {
-  background: #fff;
+  background: var(--gvr-bg);
   border-radius: 16px;
   padding: 22px 20px 24px;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
-  color: #1a1d26;
+  color: var(--gvr-text);
 }
 
 .auth-form {
@@ -62,7 +62,7 @@
   display: block;
   font-size: 14px;
   font-weight: 500;
-  color: #5c6370;
+  color: var(--gvr-text-muted);
   margin-bottom: 8px;
 }
 
@@ -89,16 +89,16 @@
   padding: 0 10px 0 12px;
   border: 1px solid #e4e7ec;
   border-radius: 10px;
-  background: #f4f5f7;
+  background: var(--gvr-bg);
   cursor: pointer;
-  color: #1a1d26;
+  color: var(--gvr-text);
   font-size: 15px;
   font-weight: 600;
   line-height: 1;
 }
 
 .auth-country-btn:hover {
-  background: #eceef2;
+  background: var(--gvr-surface);
 }
 
 .auth-flag {
@@ -142,7 +142,7 @@
   margin: 0;
   padding: 8px 6px;
   list-style: none;
-  background: #fff;
+  background: var(--gvr-bg);
   border: 1px solid #e4e7ec;
   border-radius: 12px;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
@@ -168,13 +168,13 @@
   background: transparent;
   cursor: pointer;
   text-align: left;
-  color: #1a2a4a;
+  color: var(--gvr-text);
   font-size: 14px;
 }
 
 .auth-country-option:hover,
 .auth-country-option.is-active {
-  background: #f0f2f5;
+  background: var(--gvr-bg);
 }
 
 .auth-country-meta {
@@ -187,7 +187,7 @@
 
 .auth-country-name {
   font-weight: 600;
-  color: #1a2a4a;
+  color: var(--gvr-text);
 }
 
 .auth-dial-muted {
@@ -197,7 +197,7 @@
 }
 
 .auth-check {
-  color: #1e2a44;
+  color: var(--gvr-text);
   flex-shrink: 0;
 }
 
@@ -208,8 +208,8 @@
   padding: 0 14px;
   border: 1px solid transparent;
   border-radius: 10px;
-  background: #f0f2f5;
-  color: #1a1d26;
+  background: var(--gvr-bg);
+  color: var(--gvr-text);
   font-size: 15px;
   line-height: 1.2;
   outline: none;
@@ -222,7 +222,7 @@
 
 .auth-input:focus {
   border-color: #2a3a5c;
-  background: #fff;
+  background: var(--gvr-bg);
 }
 
 .auth-phone-input {
@@ -251,7 +251,7 @@
   padding: 0;
   border: none;
   background: none;
-  color: #1a1d26;
+  color: var(--gvr-text);
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -305,24 +305,24 @@
   height: 48px;
   border: 1px solid #d8dde8;
   border-radius: 10px;
-  background: #fff;
-  color: #1e2a44;
+  background: var(--gvr-bg);
+  color: var(--gvr-text);
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
 }
 
 .auth-btn-secondary:hover {
-  background: #f7f8fa;
+  background: var(--gvr-bg);
 }
 
 /* ========== Регистрация (белый карточный макет) ========== */
 
 .auth-page-reg {
-  --auth-text: #1a1d26;
-  --auth-muted: #5c6370;
-  --auth-hint: #8b93a7;
-  --auth-field: #f0f2f5;
+  --auth-text: var(--gvr-text);
+  --auth-muted: var(--gvr-text-muted);
+  --auth-hint: var(--gvr-text-muted);
+  --auth-field: var(--gvr-bg);
   --auth-line: #eef0f4;
   --auth-accent: #1e2a44;
   --auth-link: #2b5adc;
@@ -446,7 +446,7 @@
 .auth-dadata .react-dadata__input:focus,
 .auth-dadata input.auth-input:focus {
   border-color: #2a3a5c;
-  background: #fff;
+  background: var(--gvr-bg);
 }
 
 .auth-dadata .react-dadata__suggestions {
@@ -456,6 +456,7 @@
   border-radius: 12px;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
   overflow: hidden;
+  background: var(--gvr-bg);
 }
 
 .auth-dadata .react-dadata__suggestion {
@@ -466,7 +467,7 @@
 
 .auth-dadata .react-dadata__suggestion--current,
 .auth-dadata .react-dadata__suggestion:hover {
-  background: #f0f2f5;
+  background: var(--gvr-bg);
 }
 
 .auth-page-reg .auth-input {
@@ -528,7 +529,7 @@
   grid-template-columns: 1fr 1fr;
   gap: 8px;
   padding: 5px;
-  background: #e8ebf0;
+  background: var(--gvr-surface);
   border: 1px solid #d5dae3;
   border-radius: 14px;
 }
@@ -543,7 +544,7 @@
   border: 1px solid transparent;
   border-radius: 10px;
   background: transparent;
-  color: #5a6478;
+  color: var(--gvr-text-muted);
   font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.01em;
@@ -555,7 +556,7 @@
 .auth-gender-tab:hover,
 .auth-otp-tab:hover {
   color: var(--auth-text);
-  background: rgba(255, 255, 255, 0.55);
+  background: var(--gvr-surface);
 }
 
 .auth-gender-tab.is-active,
@@ -667,7 +668,7 @@
 .auth-consents {
   margin: 0;
   padding: 12px 14px;
-  background: #f5f6f8;
+  background: var(--gvr-bg);
   border: 1px solid #e8eaef;
   border-radius: 12px;
   display: flex;
@@ -681,7 +682,7 @@
   gap: 10px;
   font-size: 13px;
   line-height: 1.4;
-  color: #3a4050;
+  color: var(--gvr-text);
   cursor: pointer;
 }
 
@@ -799,7 +800,7 @@
 
 .auth-pin-input:focus {
   border-color: #2a3a5c;
-  background: #fff;
+  background: var(--gvr-bg);
 }
 
 @media (max-width: 520px) {
@@ -881,7 +882,7 @@
 }
 
 .login-modal-close:hover {
-  background: #e8ecf3;
+  background: var(--gvr-surface);
   color: var(--gvr-text, #1a1f2e);
 }
 
@@ -996,7 +997,7 @@
   --auth-hint: var(--gvr-text-muted, #8b93a7);
   --auth-link: var(--gvr-primary, #2b5adc);
   --auth-accent: var(--gvr-primary, #2b5adc);
-  --auth-field: #f0f2f5;
+  --auth-field: var(--gvr-bg);
   position: relative;
   min-width: 0;
   min-height: 0;
@@ -1021,7 +1022,7 @@
   padding: 0 10px;
   border: 1px solid var(--gvr-border, #e6ebf2);
   border-radius: 999px;
-  background: #fff;
+  background: var(--gvr-bg);
   color: var(--gvr-text-secondary, #5c6578);
   font-size: 12px;
   font-weight: 700;
@@ -1080,8 +1081,8 @@
 }
 
 .auth-input-icon-btn:hover {
-  background: #eef1f6;
-  color: #1a1f2e;
+  background: var(--gvr-bg);
+  color: var(--gvr-text);
 }
 
 .login-panel .auth-page {
@@ -1168,8 +1169,8 @@
     padding-right: 1em;
     border: none;
     border-radius: 5px;
-    background-color: white;
-    color: black;
+    background-color: var(--gvr-bg);
+    color: var(--gvr-text);
     transition: background-color 0.3s ease;
 }
 
@@ -1181,8 +1182,8 @@
     padding-bottom: 0.5em;
     border: none;
     border-radius: 5px;
-    background-color: white;
-    color: black;
+    background-color: var(--gvr-bg);
+    color: var(--gvr-text);
     transition: background-color 0.3s ease;
 }
 
@@ -1199,7 +1200,7 @@
 
 .role-button {
   flex: 1;
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--gvr-bg);
   border: 2px solid rgba(255, 255, 255, 0.5);
   border-radius: 8px;
   padding: 1em 0.5em;
@@ -1218,7 +1219,7 @@
 }
 
 .role-button:hover {
-  background: rgba(255, 255, 255, 1);
+  background: var(--gvr-bg);
   border-color: var(--dop-color);
   transform: translateY(-2px);
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
@@ -1260,7 +1261,7 @@
   font-weight: bold;
   border: 2px solid rgba(255, 255, 255, 0.5);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--gvr-bg);
   outline: none;
   color: var(--main-color);
   transition: all 0.3s ease;
@@ -1268,7 +1269,7 @@
 
 .pin-input:focus {
   border-color: var(--dop-color);
-  background: rgba(255, 255, 255, 1);
+  background: var(--gvr-bg);
   box-shadow: 0 0 0 2px rgba(var(--dop-color), 0.2);
 }
 
@@ -1287,7 +1288,7 @@
 }
 
 .error-modal-content {
-  background: white;
+  background: var(--gvr-bg);
   padding: 20px;
   border-radius: 12px;
   max-width: 90%;

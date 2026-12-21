@@ -93,7 +93,7 @@
   height: 36px;
   border-radius: 12px;
   border: 1px solid var(--gvr-border, #e6ebf2);
-  background: var(--gvr-surface, #fff);
+  background: var(--gvr-surface, var(--gvr-bg));
   color: var(--gvr-text-muted, #8b93a7);
   display: flex;
   align-items: center;
@@ -160,7 +160,7 @@
   padding: 16px;
   border: 1px solid var(--gvr-border, #e6ebf2);
   border-radius: var(--gvr-radius-lg, 16px);
-  background: var(--gvr-surface, #fff);
+  background: var(--gvr-surface, var(--gvr-bg));
 }
 
 .bidRow {
@@ -324,13 +324,13 @@
 .bidSecondary,
 .bidGhost {
   border: 1px solid var(--gvr-border, #e6ebf2);
-  background: var(--gvr-surface, #fff);
+  background: var(--gvr-surface, var(--gvr-bg));
   color: var(--gvr-text, #1a1f2e);
 }
 
 .bidSecondary:hover,
 .bidGhost:hover {
-  background: #f7f9fc;
+  background: var(--gvr-bg);
 }
 
 .ctaRow {
@@ -407,7 +407,7 @@
   display: flex;
   flex-direction: column;
   max-height: 90vh;
-  background: #fff;
+  background: var(--gvr-bg);
 }
 
 .modalHead {
@@ -441,7 +441,7 @@
   height: 36px;
   border: none;
   border-radius: 50%;
-  background: #f0f3f8;
+  background: var(--gvr-bg);
   color: var(--gvr-text-secondary, #5c6578);
   display: flex;
   align-items: center;
@@ -496,12 +496,12 @@
 
 .actionItem {
   border: 1px solid var(--gvr-border-strong, #d0d7e2);
-  background: var(--gvr-surface, #fff);
+  background: var(--gvr-surface, var(--gvr-bg));
   color: var(--gvr-text, #1a1f2e);
 }
 
 .actionItem:hover {
-  background: #f7f9fc;
+  background: var(--gvr-bg);
   border-color: var(--gvr-primary, #2b5adc);
   color: var(--gvr-primary, #2b5adc);
 }
@@ -560,7 +560,7 @@
   padding: 14px 16px;
   border-radius: var(--gvr-radius-lg, 16px);
   border: 1px solid var(--gvr-border, #e6ebf2);
-  background: #f7f9fc;
+  background: var(--gvr-bg);
 }
 
 .confirmRow {
@@ -606,12 +606,12 @@
 
 .confirmCancel {
   border: 1px solid var(--gvr-border-strong, #d0d7e2);
-  background: var(--gvr-surface, #fff);
+  background: var(--gvr-surface, var(--gvr-bg));
   color: var(--gvr-text, #1a1f2e);
 }
 
 .confirmCancel:hover {
-  background: #f7f9fc;
+  background: var(--gvr-bg);
 }
 
 .confirmSubmit {
@@ -635,7 +635,7 @@
   padding: 14px 16px;
   border-radius: var(--gvr-radius-lg, 16px);
   border: 1px solid var(--gvr-border, #e6ebf2);
-  background: #fff;
+  background: var(--gvr-bg);
 }
 
 .photoHead {

@@ -11,7 +11,7 @@
   margin: 0;
   padding: 4px 0;
   list-style: none;
-  background: #fff;
+  background: var(--gvr-bg);
   border: 1px solid #ccc;
   border-radius: 4px;
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
@@ -27,7 +27,7 @@
   background: transparent;
   padding: 8px 12px;
   font-size: 14px;
-  color: #333;
+  color: var(--gvr-text);
   cursor: pointer;
 }
 

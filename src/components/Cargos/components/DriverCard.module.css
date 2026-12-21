@@ -78,8 +78,8 @@
 
 .submitButton {
   width: 100%;
-  background: white !important;
-  color: #333 !important;
+  background: var(--gvr-bg) !important;
+  color: var(--gvr-text) !important;
   border-radius: 10px;
   padding: 0.9em 1em;
   font-weight: 600;
@@ -184,8 +184,8 @@
 
 .offerChatButton {
   width: 100%;
-  background: white !important;
-  color: #333 !important;
+  background: var(--gvr-bg) !important;
+  color: var(--gvr-text) !important;
   border-radius: 10px;
   padding: 0.9em 1em;
   font-weight: 600;

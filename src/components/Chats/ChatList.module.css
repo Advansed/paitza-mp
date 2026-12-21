@@ -3,7 +3,7 @@
   flex-direction: column;
   height: 100%;
   min-height: 0;
-  background: var(--gvr-surface, #fff);
+  background: var(--gvr-surface, var(--gvr-bg));
   box-sizing: border-box;
 }
 
@@ -52,7 +52,7 @@
 
 .searchInput:focus {
   border-color: var(--gvr-primary, #2b5adc);
-  background: #fff;
+  background: var(--gvr-bg);
   box-shadow: 0 0 0 3px var(--gvr-primary-soft, #e8eefc);
 }
 

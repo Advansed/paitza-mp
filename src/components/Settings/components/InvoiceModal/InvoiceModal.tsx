@@ -219,7 +219,7 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({ isOpen, onClose, inv
     const pdf = new jsPDF('p', 'mm', 'a4');
     const canvas = await html2canvas(invoiceEl, {
       useCORS: true,
-      backgroundColor: '#ffffff',
+      backgroundColor: '#07111c',
       scale: 2,
       width: invoiceEl.scrollWidth,
       height: invoiceEl.scrollHeight,

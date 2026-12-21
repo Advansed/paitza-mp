@@ -271,7 +271,7 @@ ion-card.cargo-driver-card {
 }
 
 .bg-1 {
-    background: white;    
+    background: var(--gvr-bg);    
 }
 
 .bg-2 {

@@ -17,6 +17,7 @@ import {
 import { WorkInfo, WorkStatus } from '../../types';
 import { getWorkCustomerName, workFormatters } from '../../utils';
 import { normalizeWorkStatus } from '../../statusFlow';
+import { useAppPlan } from '../../../../plan';
 import {
   fleetSlots,
   formatPhonePretty,
@@ -31,17 +32,12 @@ import {
   shortDate,
   type PaymentLevel,
 } from '../../feedFormat';
+import { DealSignal } from '../DealSignal';
 import styles from './WorkOrderInfo.module.css';
 
 type WorkOrderInfoProps = {
   work: WorkInfo;
   onMapClick?: (work: WorkInfo) => void;
-};
-
-const PAYMENT_TITLE_KEY: Record<PaymentLevel, string> = {
-  full: 'paySafeFull',
-  partial: 'paySafePartial',
-  none: 'paySafeNone',
 };
 
 const PAYMENT_TEXT_KEY: Record<PaymentLevel, string> = {
@@ -52,6 +48,7 @@ const PAYMENT_TEXT_KEY: Record<PaymentLevel, string> = {
 
 export const WorkOrderInfo: React.FC<WorkOrderInfoProps> = ({ work, onMapClick }) => {
   const { t } = useTranslation('works');
+  const basic = useAppPlan() === 'basic';
   const price = work.currentOffer?.price ?? work.price;
   const weight = work.currentOffer?.weight ?? work.weight;
   const volume = work.currentOffer?.volume ?? work.volume;
@@ -90,21 +87,11 @@ export const WorkOrderInfo: React.FC<WorkOrderInfoProps> = ({ work, onMapClick }
 
   return (
     <div className={styles.stack}>
-      <section className={`${styles.card} ${styles.payCard} ${styles[`pay_${payment}`]}`}>
-        <div className={styles.payHead}>
-          <div className={`${styles.payLight} ${styles[`light_${payment}`]}`} aria-hidden>
-            <span />
-            <span />
-            <span />
-          </div>
-          <div className={styles.payCopy}>
-            <h3 className={styles.payTitle}>
-              <Lock size={14} strokeWidth={2} className={styles.payLock} />
-              {t(PAYMENT_TITLE_KEY[payment])}
-            </h3>
-            <p className={styles.payText}>{t(PAYMENT_TEXT_KEY[payment])}</p>
-          </div>
-        </div>
+      {!basic && (
+      <section className={styles.payWrap}>
+        <DealSignal level={payment} />
+        <div className={`${styles.card} ${styles.payCard}`}>
+          <p className={styles.payText}>{t(PAYMENT_TEXT_KEY[payment])}</p>
         {payment !== 'none' && (
           <div className={styles.payReserve}>
             <span>{t('reserved')}</span>
@@ -123,7 +110,9 @@ export const WorkOrderInfo: React.FC<WorkOrderInfoProps> = ({ work, onMapClick }
             ) : null}
           </div>
         )}
+        </div>
       </section>
+      )}
 
       {slots && (
         <section className={styles.card}>

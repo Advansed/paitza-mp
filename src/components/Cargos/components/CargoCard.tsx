@@ -16,7 +16,6 @@ import { CargoInfo, CargoStatus } from '../../../Store/cargoStore';
 import { cargoFeedKind, cargoFeedLabel, resolveCargoProgressStatus } from '../cargoStatusFlow';
 import { useAppPlan } from '../../../plan';
 import {
-  PAYMENT_LABEL,
   fleetHint,
   formatQty,
   getPaymentLevel,
@@ -26,8 +25,8 @@ import {
   resolvePublishedAt,
   routeDistanceKm,
   shortDate,
-  type PaymentLevel,
 } from '../../Works/feedFormat';
+import { DealSignal } from '../../Works/components/DealSignal';
 import styles from './CargoCard.module.css';
 import feedStyles from '../../Works/components/WorkCard.module.css';
 
@@ -57,18 +56,6 @@ const SURFACE_BY_STATUS: Record<CargoStatus, string> = {
     [CargoStatus.WAIT_COMPLETE]: styles.surfaceWaitComplete,
     [CargoStatus.COMPLETED]: styles.surfaceCompleted,
     [CargoStatus.PROBLEMS]: styles.surfaceProblems,
-};
-
-const LIGHT_CLASS: Record<PaymentLevel, string> = {
-    full: feedStyles.light_full,
-    partial: feedStyles.light_partial,
-    none: feedStyles.light_none,
-};
-
-const PAY_CLASS: Record<PaymentLevel, string> = {
-    full: feedStyles.pay_full,
-    partial: feedStyles.pay_partial,
-    none: feedStyles.pay_none,
 };
 
 const BADGE_CLASS: Record<ReturnType<typeof cargoFeedKind>, string> = {
@@ -293,23 +280,20 @@ const CargoCardInner: React.FC<CargoCardProps> = ({
             className={`${feedStyles.feedCard} ${selected ? feedStyles.feedCardSelected : ''}`}
             onClick={handleClick}
         >
-            <div className={`${feedStyles.light} ${LIGHT_CLASS[payment]}`} aria-hidden>
-                <span className={feedStyles.lamp} />
-                <span className={feedStyles.lamp} />
-                <span className={feedStyles.lamp} />
-            </div>
-
             <div className={feedStyles.feedBody}>
-                <div className={feedStyles.feedTop}>
-                    <span className={`${feedStyles.feedBadge} ${BADGE_CLASS[kind]}`}>
-                        {cargoFeedLabel(status, plan)}
-                    </span>
-                    <span className={feedStyles.feedId}>ЗК-{formatters.shortId(cargo.guid)}</span>
-                    <div className={feedStyles.feedPriceCol}>
-                        <span className={feedStyles.feedPrice}>{formatters.currency(cargo.price, cargo.currency)}</span>
-                        <span className={`${feedStyles.payBadge} ${PAY_CLASS[payment]}`}>
-                            <span className={feedStyles.payDot} />
-                            {PAYMENT_LABEL[payment]}
+                <div className={styles.signalHead}>
+                    {!basic && <DealSignal level={payment} layout="square" />}
+                    <div className={styles.signalFacts}>
+                        <div className={styles.signalLine}>
+                            <span className={`${feedStyles.feedBadge} ${BADGE_CLASS[kind]}`}>
+                                {cargoFeedLabel(status, plan)}
+                            </span>
+                            <span className={feedStyles.feedId}>ЗК-{formatters.shortId(cargo.guid)}</span>
+                        </div>
+                        <span className={styles.signalPrice}>{formatters.currency(cargo.price, cargo.currency)}</span>
+                        <span className={styles.signalMeta}>
+                            {formatQty(cargo.weight)} т · {formatQty(cargo.volume)} м³
+                            {pickup ? ` · ${pickup}` : ''}
                         </span>
                     </div>
                 </div>
@@ -334,18 +318,12 @@ const CargoCardInner: React.FC<CargoCardProps> = ({
                     {distance != null && <span className={feedStyles.feedKm}>· {distance} км</span>}
                 </div>
 
-                {(publishedLabel || pickup || delivery) && (
+                {(publishedLabel || delivery) && (
                     <div className={feedStyles.feedDates}>
                         {publishedLabel && (
                             <span>
                                 <Clock size={14} strokeWidth={1.75} aria-hidden />
                                 {t('published', { date: publishedLabel })}
-                            </span>
-                        )}
-                        {pickup && (
-                            <span>
-                                <Calendar size={14} strokeWidth={1.75} aria-hidden />
-                                {t('departure', { date: pickup })}
                             </span>
                         )}
                         {delivery && (
@@ -371,9 +349,6 @@ const CargoCardInner: React.FC<CargoCardProps> = ({
                             {bodyType}
                         </span>
                     )}
-                    <span>
-                        {formatQty(cargo.weight)} т · {formatQty(cargo.volume)} м³
-                    </span>
                     {offers > 0 && (
                         <span className={feedStyles.feedOffers}>
                             <Users size={14} strokeWidth={1.75} aria-hidden />

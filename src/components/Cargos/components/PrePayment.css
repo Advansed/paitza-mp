@@ -3,7 +3,7 @@
   padding: 0;
   max-width: none;
   margin: 0;
-  background-color: #ffffff;
+  background-color: var(--gvr-bg);
   min-height: 100vh;
   width: 100%;
   box-sizing: border-box;
@@ -51,8 +51,8 @@
   font-size: 16px;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
   box-sizing: border-box;
-  background: #fafafa;
-  color: #1a1a1a;
+  background: var(--gvr-bg);
+  color: var(--gvr-text);
   margin-top: 0.4em;
 }
 
@@ -60,7 +60,7 @@
   outline: none;
   border-color: #007aff;
   box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.15);
-  background: white;
+  background: var(--gvr-bg);
 }
 
 .prepayment-amount-input:disabled {
@@ -71,7 +71,7 @@
 .prepayment-amount-hint {
   display: block;
   margin-top: 6px;
-  color: #666;
+  color: var(--gvr-text-muted);
   font-size: 12px;
 }
 
@@ -103,15 +103,15 @@
   margin: 0;
   font-size: 24px;
   font-weight: 600;
-  color: #2c3e50;
+  color: var(--gvr-text);
 }
 
 .prepayment-form {
-  background: #ffffff;
+  background: var(--gvr-bg);
   border-radius: 12px;
   padding: 24px;
   box-shadow: none;
-  color: #1a1a1a;
+  color: var(--gvr-text);
 }
 
 .cargo-info {
@@ -123,7 +123,7 @@
 .cargo-info h3 {
   margin: 0 0 16px 0;
   font-size: 18px;
-  color: #1a1a1a;
+  color: var(--gvr-text);
   font-weight: 600;
 }
 
@@ -131,11 +131,11 @@
   margin: 8px 0;
   font-size: 14px;
   line-height: 1.5;
-  color: #333;
+  color: var(--gvr-text);
 }
 
 .cargo-info strong {
-  color: #1a1a1a;
+  color: var(--gvr-text);
   font-weight: 600;
   min-width: 120px;
   display: inline-block;
@@ -149,7 +149,7 @@
   display: block;
   margin-bottom: 8px;
   font-weight: 600;
-  color: #1a1a1a;
+  color: var(--gvr-text);
   font-size: 14px;
 }
 
@@ -161,15 +161,15 @@
   font-size: 16px;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
   box-sizing: border-box;
-  background: #fafafa;
-  color: #1a1a1a;
+  background: var(--gvr-bg);
+  color: var(--gvr-text);
 }
 
 .amount-input input:focus {
   outline: none;
   border-color: #007aff;
   box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.15);
-  background: #fff;
+  background: var(--gvr-bg);
 }
 
 .amount-input input:invalid {
@@ -179,7 +179,7 @@
 .amount-input small {
   display: block;
   margin-top: 6px;
-  color: #666;
+  color: var(--gvr-text-muted);
   font-size: 12px;
 }
 
@@ -220,8 +220,8 @@
 
 .cancel-button {
   flex: 1;
-  background-color: #f5f5f5;
-  color: #333;
+  background-color: var(--gvr-bg);
+  color: var(--gvr-text);
   border: 2px solid #e0e0e0;
   padding: 14px 24px;
   border-radius: 8px;
@@ -299,7 +299,7 @@
 
 
 .cargo-cost-card {
-  background: white;
+  background: var(--gvr-bg);
   border-radius: 12px;
   padding: 20px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
@@ -321,14 +321,14 @@
   display: block;
   font-size: 16px;
   font-weight: 600;
-  color: #1a1a1a;
+  color: var(--gvr-text);
   margin-bottom: 4px;
 }
 
 .cost-subtitle {
   display: block;
   font-size: 13px;
-  color: #666;
+  color: var(--gvr-text-muted);
   line-height: 1.4;
 }
 
@@ -350,20 +350,20 @@
   text-align: right;
   font-size: 20px;
   font-weight: 600;
-  color: #1a1a1a;
+  color: var(--gvr-text);
   --padding-end: 32px;
   --padding-start: 16px;
   --padding-top: 8px;
   --padding-bottom: 8px;
   border: 2px solid #e8e8e8;
   border-radius: 8px;
-  background: #fafafa;
+  background: var(--gvr-bg);
   transition: all 0.2s ease;
 }
 
 .cost-input:focus-within {
   border-color: #007aff;
-  background: white;
+  background: var(--gvr-bg);
   box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.1);
 }
 
@@ -374,7 +374,7 @@
   transform: translateY(-50%);
   font-size: 20px;
   font-weight: 600;
-  color: #666;
+  color: var(--gvr-text-muted);
   pointer-events: none;
 }
 
@@ -395,7 +395,7 @@
   font-size: 12px;
   color: #999;
   padding: 2px 8px;
-  background: #f0f0f0;
+  background: var(--gvr-bg);
   border-radius: 10px;
 }
 
@@ -417,7 +417,7 @@
 
 .hint-text {
   font-size: 13px;
-  color: #555;
+  color: var(--gvr-text);
   line-height: 1.4;
 }
 

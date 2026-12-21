@@ -13,7 +13,6 @@ import { WorkInfo } from '../types';
 import { getWorkCustomerName, workFormatters } from '../utils';
 import { normalizeWorkStatus } from '../statusFlow';
 import {
-  PAYMENT_LABEL,
   feedStatusKind,
   feedStatusLabel,
   fleetHint,
@@ -25,9 +24,9 @@ import {
   resolvePublishedAt,
   routeDistanceKm,
   shortDate,
-  type PaymentLevel,
 } from '../feedFormat';
 import { useAppPlan } from '../../../plan';
+import { DealSignal } from './DealSignal';
 import styles from './WorkCard.module.css';
 
 interface WorkCardProps {
@@ -36,21 +35,6 @@ interface WorkCardProps {
   selected?: boolean;
   onClick?: () => void;
 }
-
-export { getPaymentLevel, PAYMENT_LABEL };
-export type { PaymentLevel };
-
-const LIGHT_CLASS: Record<PaymentLevel, string> = {
-  full: styles.light_full,
-  partial: styles.light_partial,
-  none: styles.light_none,
-};
-
-const PAY_CLASS: Record<PaymentLevel, string> = {
-  full: styles.pay_full,
-  partial: styles.pay_partial,
-  none: styles.pay_none,
-};
 
 const BADGE_CLASS: Record<ReturnType<typeof feedStatusKind>, string> = {
   new: styles.badgeNew,
@@ -85,33 +69,24 @@ export const WorkCard: React.FC<WorkCardProps> = ({ work, selected, onClick }) =
       className={`${styles.feedCard} ${selected ? styles.feedCardSelected : ''}`}
       onClick={onClick}
     >
-      {!basic && (
-        <div className={`${styles.light} ${LIGHT_CLASS[payment]}`} aria-hidden>
-          <span className={styles.lamp} />
-          <span className={styles.lamp} />
-          <span className={styles.lamp} />
-        </div>
-      )}
-
       <div className={styles.feedBody}>
-        <div className={styles.feedTop}>
-          <span className={`${styles.feedBadge} ${BADGE_CLASS[kind]}`}>
-            {feedStatusLabel(status, plan)}
-          </span>
-          <span className={styles.feedId}>ЗК-{workFormatters.shortId(work.guid || work.cargo)}</span>
-          <div className={styles.feedPriceCol}>
-            <span className={styles.feedPrice}>{workFormatters.currency(work.price, work.cargo_currency)}</span>
-            {!basic && Number(work.advance) > 0 ? (
-              <span className={styles.payBadge}>
-                {workFormatters.currency(work.advance, work.cargo_currency || work.currency)}
+        <div className={styles.signalHead}>
+          {!basic && <DealSignal level={payment} layout="square" />}
+          <div className={styles.signalFacts}>
+            <div className={styles.signalLine}>
+              <span className={`${styles.feedBadge} ${BADGE_CLASS[kind]}`}>
+                {feedStatusLabel(status, plan)}
               </span>
-            ) : null}
-            {!basic && (
-              <span className={`${styles.payBadge} ${PAY_CLASS[payment]}`}>
-                <span className={styles.payDot} />
-                {PAYMENT_LABEL[payment]}
-              </span>
-            )}
+              <span className={styles.feedId}>ЗК-{workFormatters.shortId(work.guid || work.cargo)}</span>
+            </div>
+            <span className={styles.signalPrice}>{workFormatters.currency(work.price, work.cargo_currency)}</span>
+            <span className={styles.signalMeta}>
+              {formatQty(work.weight)} т · {formatQty(work.volume)} м³
+              {pickup ? ` · ${pickup}` : ''}
+              {!basic && Number(work.advance) > 0
+                ? ` · ${workFormatters.currency(work.advance, work.cargo_currency || work.currency)}`
+                : ''}
+            </span>
           </div>
         </div>
 
@@ -135,18 +110,12 @@ export const WorkCard: React.FC<WorkCardProps> = ({ work, selected, onClick }) =
           {distance != null && <span className={styles.feedKm}>· {distance} км</span>}
         </div>
 
-        {(publishedLabel || pickup || delivery) && (
+        {(publishedLabel || delivery) && (
           <div className={styles.feedDates}>
             {publishedLabel && (
               <span>
                 <Clock size={14} strokeWidth={1.75} aria-hidden />
                 {t('publishedLine', { date: publishedLabel })}
-              </span>
-            )}
-            {pickup && (
-              <span>
-                <Calendar size={14} strokeWidth={1.75} aria-hidden />
-                {t('departure', { date: pickup })}
               </span>
             )}
             {delivery && (
@@ -172,9 +141,6 @@ export const WorkCard: React.FC<WorkCardProps> = ({ work, selected, onClick }) =
               {bodyType}
             </span>
           )}
-          <span>
-            {formatQty(work.weight)} т · {formatQty(work.volume)} м³
-          </span>
           {offers > 0 && (
             <span className={styles.feedOffers}>
               <Users size={14} strokeWidth={1.75} aria-hidden />

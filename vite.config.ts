@@ -13,6 +13,9 @@ export default defineConfig({
   server: {
     host: '127.0.0.1',
     port: 5173,
+    watch: {
+      ignored: ['**/node_modules/**', '**/.git/**', '**/android/**', '**/ios/**'],
+    },
     proxy: {
       '/payler': {
         target: 'https://sandbox.payler.com',

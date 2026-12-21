@@ -105,19 +105,19 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: white;
+  background: var(--gvr-bg);
   border: 3px solid rgba(255, 255, 255, 0.3);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #000;
+  color: var(--gvr-text);
   transition: all 0.2s ease;
   margin-left: 8px;
 }
 
 .captureButton:hover {
-  background: #f8f9fa;
+  background: var(--gvr-bg);
   transform: scale(1.05);
   box-shadow: 0 4px 12px rgba(255, 255, 255, 0.2);
 }

@@ -5,14 +5,14 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: #f9fafb;
+  background-color: var(--gvr-bg);
   padding: 16px;
 }
 
 .loginContainer {
   width: 100%;
   max-width: 400px;
-  background: white;
+  background: var(--gvr-bg);
   border-radius: 12px;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
   padding: 24px;
@@ -23,14 +23,14 @@
 .title {
   font-size: 24px;
   font-weight: 700;
-  color: #111827;
+  color: var(--gvr-text);
   text-align: center;
   margin-bottom: 8px;
 }
 
 .subtitle {
   font-size: 14px;
-  color: #6b7280;
+  color: var(--gvr-text-muted);
   text-align: center;
   margin-bottom: 24px;
   line-height: 1.4;
@@ -39,7 +39,7 @@
 .phoneDisplay {
   font-size: 16px;
   font-weight: 600;
-  color: #111827;
+  color: var(--gvr-text);
   text-align: center;
   margin: 16px 0;
 }
@@ -60,8 +60,8 @@
   text-align: center;
   font-size: 24px;
   font-weight: 600;
-  color: #111827;
-  background: white;
+  color: var(--gvr-text);
+  background: var(--gvr-bg);
   transition: all 0.2s ease;
 }
 
@@ -73,7 +73,7 @@
 
 .pinInput:not(:placeholder-shown) {
   border-color: #10b981;
-  background-color: #f0fdf4;
+  background-color: rgba(16, 185, 129, 0.18);
 }
 
 .pinError {
@@ -111,7 +111,7 @@
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: white;
+  background: var(--gvr-bg);
   border: 2px solid #e5e7eb;
   display: flex;
   align-items: center;
@@ -140,7 +140,7 @@
   display: flex;
   justify-content: space-between;
   font-size: 12px;
-  color: #6b7280;
+  color: var(--gvr-text-muted);
 }
 
 .progressLabel {
@@ -194,8 +194,8 @@
 
 .secondaryButton {
   width: 100%;
-  background: white;
-  color: #374151;
+  background: var(--gvr-bg);
+  color: var(--gvr-text);
   border: 1px solid #d1d5db;
   border-radius: 8px;
   padding: 12px 16px;
@@ -206,7 +206,7 @@
 }
 
 .secondaryButton:hover:not(:disabled) {
-  background: #f9fafb;
+  background: var(--gvr-bg);
   border-color: #9ca3af;
 }
 
@@ -336,7 +336,7 @@
 }
 
 .textMuted {
-  color: #6b7280;
+  color: var(--gvr-text-muted);
 }
 
 .mt1 { margin-top: 8px; }
@@ -372,11 +372,11 @@
 .successTitle {
   font-size: 20px;
   font-weight: 600;
-  color: #111827;
+  color: var(--gvr-text);
   margin-bottom: 8px;
 }
 
 .successMessage {
-  color: #6b7280;
+  color: var(--gvr-text-muted);
   margin-bottom: 24px;
 }

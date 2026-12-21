@@ -3,7 +3,7 @@
   height: 100vh;
   display: flex;
   flex-direction: column;
-  background-color: #f8f9fa;
+  background-color: var(--gvr-bg);
 }
 
 .wizard-content {
@@ -14,7 +14,7 @@
 }
 
 .step-container {
-  background:   white;
+  background:   var(--gvr-bg);
   height:         auto;
   min-height:     100%;
   border-radius:  0 0 10px 10px;
@@ -35,7 +35,7 @@
   display: block;
   margin-bottom: 5px;
   font-weight: bold;
-  color: #555;
+  color: var(--gvr-text);
 }
 
 .field input,
@@ -56,7 +56,7 @@
 
 .section-title {
   font-size: 1.2em;
-  color: #333;
+  color: var(--gvr-text);
   margin-bottom: 20px;
   padding-bottom: 10px;
   border-bottom: 2px solid var(--main-color, #086ca2);

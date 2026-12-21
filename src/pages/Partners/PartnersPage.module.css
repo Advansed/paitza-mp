@@ -97,7 +97,7 @@
   height: 200px;
   border: 1px solid var(--gvr-border);
   border-radius: var(--gvr-radius);
-  background: #fff;
+  background: var(--gvr-bg);
   padding: 8px;
   box-sizing: border-box;
 }

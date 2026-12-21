@@ -226,7 +226,7 @@
 .rejectButton {
     flex: 1;
     border-radius: 10px;
-    --background: white;
+    --background: var(--gvr-bg);
     --color: #2d9d5e;
     --border-width: 2px;
     --border-color: #2d9d5e;
@@ -237,7 +237,7 @@
 
 .rejectButton::part(native) {
     border: 2px solid #2d9d5e;
-    background: white;
+    background: var(--gvr-bg);
     color: #2d9d5e;
 }
 

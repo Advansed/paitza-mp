@@ -148,7 +148,7 @@
   align-items: center;
   gap: 8px 16px;
   padding: 10px 14px;
-  background: #eef1f6;
+  background: var(--gvr-bg);
   border-radius: var(--gvr-radius, 12px);
   font-size: 13px;
   color: var(--gvr-text-secondary);

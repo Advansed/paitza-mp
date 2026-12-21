@@ -200,12 +200,12 @@
 
 .heroPrimary {
   border: none;
-  background: #fff;
+  background: var(--gvr-bg);
   color: var(--gvr-primary, #2b5adc);
 }
 
 .heroPrimary:hover {
-  background: #f3f6ff;
+  background: var(--gvr-bg);
 }
 
 .modalOverlay {
@@ -224,7 +224,7 @@
   max-width: 440px;
   max-height: calc(100vh - 40px);
   overflow: auto;
-  background: #fff;
+  background: var(--gvr-bg);
   border-radius: 20px;
   box-shadow: 0 24px 64px rgba(26, 31, 46, 0.22);
   padding: 22px 24px 20px;
@@ -253,7 +253,7 @@
   min-height: 0;
   border: 0;
   border-radius: 12px;
-  background: #fff;
+  background: var(--gvr-bg);
 }
 
 .dealList {
@@ -386,7 +386,7 @@
 }
 
 .modalClose:hover:not(:disabled) {
-  background: #f0f3f8;
+  background: var(--gvr-bg);
   color: var(--gvr-text, #1a1f2e);
 }
 
@@ -409,14 +409,14 @@
   padding: 12px 14px;
   border: 1px solid var(--gvr-border, #e6ebf2);
   border-radius: 14px;
-  background: var(--gvr-surface, #fff);
+  background: var(--gvr-surface, var(--gvr-bg));
   text-align: left;
   cursor: pointer;
   transition: background 0.15s ease, border-color 0.15s ease;
 }
 
 .payMethod:hover:not(:disabled) {
-  background: #f7f9fc;
+  background: var(--gvr-bg);
   border-color: var(--gvr-primary, #2b5adc);
 }
 
@@ -486,7 +486,7 @@
 
 .depositOff {
   color: #8b93a7;
-  background: #f0f3f8;
+  background: var(--gvr-bg);
 }
 
 .depositHint {
@@ -721,7 +721,7 @@
 }
 
 .txIconOut {
-  background: #f0f3f8;
+  background: var(--gvr-bg);
   color: #5c6578;
 }
 

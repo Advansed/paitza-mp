@@ -5,6 +5,8 @@ import { CargoCard } from './CargoCard';
 import { CargoInfo, CargoStatus } from '../../../Store/cargoStore';
 import { useCompanyStore } from '../../../Store/companyStore';
 import { cargoFeedKind, resolveCargoProgressStatus } from '../cargoStatusFlow';
+import { getPaymentLevel, type PaymentLevel } from '../../Works/feedFormat';
+import { DealSignalFilters } from '../../Works/components/DealSignal';
 import { intlLocale } from '../../../i18n';
 import { FeedRoutesMap } from '../../Maps/FeedRoutesMap';
 import { ordersToFeedRoutes } from '../../Maps/mockFeedRoutes';
@@ -63,6 +65,7 @@ const CargosListInner: React.FC<CargosListProps> = ({
     (state) => state.data?.short_name || state.data?.name || ''
   );
   const [filter, setFilter] = useState<FilterId>('all');
+  const [safety, setSafety] = useState<PaymentLevel | null>(null);
   const [view, setView] = useState<'list' | 'map'>('list');
   const [updatedAt, setUpdatedAt] = useState(() => Date.now());
   const [refreshing, setRefreshing] = useState(false);
@@ -70,10 +73,12 @@ const CargosListInner: React.FC<CargosListProps> = ({
 
   const visible = useMemo(
     () =>
-      cargos.filter((cargo) =>
-        matchesFilter(resolveCargoProgressStatus(cargo), filter)
-      ),
-    [cargos, filter]
+      cargos.filter((cargo) => {
+        if (!matchesFilter(resolveCargoProgressStatus(cargo), filter)) return false;
+        if (safety && getPaymentLevel(cargo) !== safety) return false;
+        return true;
+      }),
+    [cargos, filter, safety]
   );
 
   const mapRoutes = useMemo(
@@ -184,21 +189,7 @@ const CargosListInner: React.FC<CargosListProps> = ({
         </>
       ) : (
         <>
-      <div className={styles.legend} aria-label={t('legend')}>
-        <span className={styles.legendTitle}>{t('legend')}</span>
-        <span className={styles.legendItem}>
-          <span className={`${styles.legendDot} ${styles.dotFull}`} />
-          {t('payFull')}
-        </span>
-        <span className={styles.legendItem}>
-          <span className={`${styles.legendDot} ${styles.dotPartial}`} />
-          {t('payPartial')}
-        </span>
-        <span className={styles.legendItem}>
-          <span className={`${styles.legendDot} ${styles.dotNone}`} />
-          {t('payNone')}
-        </span>
-      </div>
+      <DealSignalFilters value={safety} onChange={setSafety} />
 
       <div className={styles.toolbar}>
         <div className={styles.tabs} role="tablist" aria-label={t('filterLabel')}>
