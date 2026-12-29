@@ -236,7 +236,8 @@
     "documents": "文件",
     "settings": "设置",
     "profile": "资料",
-    "partners": "合作伙伴"
+    "partners": "合作伙伴",
+    "partnerCabinet": "合作伙伴中心"
   },
   "home": {
     "welcome": "欢迎，{{name}}",
@@ -1128,5 +1129,51 @@
     "image": "图片",
     "preview": "预览",
     "removeImage": "删除图片"
+  },
+  "partner": {
+    "cabinetTitle": "合作伙伴中心",
+    "cabinetLead": "个人邀请、已接受成员和统计",
+    "homeTitle": "邀请",
+    "openDashboard": "打开看板",
+    "statsTitle": "统计",
+    "statInvited": "已邀请",
+    "statPending": "等待中",
+    "statAccepted": "已接受",
+    "statRevoked": "已撤销",
+    "statRate": "接受率",
+    "statMonthInvited": "本月邀请",
+    "statMonthAccepted": "本月接受",
+    "statCustomers": "货主",
+    "statCarriers": "承运人",
+    "formTitle": "新邀请",
+    "formLead": "只有填写姓名和电话后才会生成链接。",
+    "fio": "姓名",
+    "phone": "电话",
+    "createLink": "创建链接",
+    "needFioPhone": "请填写姓名和电话",
+    "createFailed": "无法创建邀请",
+    "revokeFailed": "无法撤销邀请",
+    "copyFailed": "无法复制链接",
+    "copy": "复制",
+    "share": "分享",
+    "revoke": "撤销",
+    "qr": "邀请二维码",
+    "invitedTitle": "已邀请",
+    "acceptedTitle": "已接受",
+    "emptyInvited": "暂无待处理邀请",
+    "emptyAccepted": "还没有人接受邀请",
+    "createdAt": "创建于：{{date}}",
+    "loading": "正在加载…",
+    "loadFailed": "无法加载合作伙伴中心",
+    "untitled": "无姓名",
+    "bound": "绑定：{{from}} — {{to}}",
+    "roleCustomer": "货主",
+    "roleCarrier": "承运人",
+    "roleDispatcher": "调度员",
+    "roleUnknown": "未指定角色"
+  },
+  "fresh": {
+    "stubTitle": "开发中",
+    "stubLead": "PAITZA FRESH 即将开放。目前此页为占位。"
   }
 }

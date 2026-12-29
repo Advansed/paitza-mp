@@ -33,6 +33,8 @@ import { Login, type LoginFormMode } from './components/Login';
 import { HomePage } from './pages/Home/HomePage';
 import { StubPage } from './pages/Stub/StubPage';
 import { PartnersPage } from './pages/Partners/PartnersPage';
+import { PartnerCabinetPage } from './partner/PartnerCabinetPage';
+import { PartnerIntent } from './partner/PartnerIntent';
 
 const PrivacyPage = lazy(() => import('./pages/Privacy/PrivacyPage'));
 
@@ -117,6 +119,7 @@ const AuthedRoutes: React.FC = () => {
             <Redirect to="/finance" />
           </Route>
           <Route exact path="/partners" component={PartnersPage} />
+          <Route exact path="/partner" component={PartnerCabinetPage} />
 
           <Route exact path="/tab1">
             <Redirect to="/feed" />
@@ -166,6 +169,7 @@ const AppContent: React.FC = () => {
   return (
     <IonReactRouter>
       <PushNavigator />
+      <PartnerIntent />
       <Switch>
         <Route path="/fresh">
           <Suspense fallback={null}>

@@ -57,6 +57,8 @@ export interface UserData {
   agreements:         Agreements
   /** Комиссия платформы, % — приходит в ответе авторизации */
   tax?:               number
+  partnerActive?:     boolean
+  partner_active?:    boolean
 }
 
 export interface AuthResponse extends UserData {
@@ -83,6 +85,7 @@ interface LoginState {
   ratings:            UserRatings
   agreements:         Agreements
   tax:                number
+  partnerActive:      boolean
 }
 
 interface LoginActions {
@@ -142,6 +145,7 @@ export const useLoginStore = create<LoginStore>()(
       ratings:          { orders: 0, rate: 0, invoices: 0, payd: 0 },
       agreements:       { ...EMPTY_AGREEMENTS },
       tax:              0,
+      partnerActive:    false,
 
       // ACTIONS
       setType:          (user_type) => set({ user_type }),
@@ -158,11 +162,17 @@ export const useLoginStore = create<LoginStore>()(
                             }) }
                           : {}),
                         ...(userData.tax !== undefined ? { tax: normalizeTax(userData.tax) } : {}),
+                        ...(userData.partnerActive !== undefined || userData.partner_active !== undefined
+                          ? { partnerActive: Boolean(userData.partnerActive ?? userData.partner_active) }
+                          : {}),
                         isLoading: false
       }),
       updateUser:       (updates) => set({
                         ...updates,
                         ...(updates.tax !== undefined ? { tax: normalizeTax(updates.tax) } : {}),
+                        ...(updates.partnerActive !== undefined || updates.partner_active !== undefined
+                          ? { partnerActive: Boolean(updates.partnerActive ?? updates.partner_active) }
+                          : {}),
       }),
       clearAuth:        () => set({
         auth:           false,
@@ -183,6 +193,7 @@ export const useLoginStore = create<LoginStore>()(
         ratings:        { orders: 0, rate: 0, invoices: 0, payd: 0 },
         agreements:     { ...EMPTY_AGREEMENTS },
         tax:            0,
+        partnerActive:  false,
       }),
       toggleAgreements: (agreementType) => 
         set((state) => ({

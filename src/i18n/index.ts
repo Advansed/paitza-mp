@@ -27,6 +27,7 @@ const NAMESPACES = [
   'fleet',
   'chats',
   'fresh',
+  'partner',
 ] as const
 
 function isLocale(value: string | null): value is AppLocale {

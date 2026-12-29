@@ -1,0 +1,146 @@
+.card {
+  background: var(--gvr-surface);
+  border: 1px solid var(--gvr-border);
+  border-radius: var(--gvr-radius-lg);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.card h2 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.muted {
+  color: var(--gvr-text-secondary);
+}
+
+.error {
+  color: #f97066;
+}
+
+.btn,
+.ghost,
+.linkBtn {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn {
+  background: var(--gvr-primary);
+  color: #042216;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ghost,
+.linkBtn {
+  background: transparent;
+  color: inherit;
+  border: 1px solid var(--gvr-border);
+}
+
+.input {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--gvr-border);
+  background: transparent;
+  color: inherit;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.stat {
+  border: 1px solid var(--gvr-border);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.stat span {
+  display: block;
+  color: var(--gvr-text-secondary);
+  font-size: 12px;
+}
+
+.stat strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 22px;
+}
+
+.qr {
+  display: block;
+  width: 180px;
+  height: 180px;
+  margin: 8px 0;
+  background: #fff;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.list li {
+  display: grid;
+  gap: 4px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--gvr-border);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.created {
+  margin-top: 12px;
+  display: grid;
+  gap: 6px;
+}
+
+.homeStats {
+  margin-bottom: 16px;
+}
+
+.homeStatsHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.homeStatsHead h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+@media (max-width: 800px) {
+  .formGrid,
+  .statsGrid {
+    grid-template-columns: 1fr;
+  }
+}

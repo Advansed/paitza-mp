@@ -31,6 +31,8 @@ export type CheckRegistrationPayload = {
   transport: OtpTransport
   /** t_users.partner UNIQUEIDENTIFIER NOT NULL */
   partner: string
+  /** Токен индивидуального приглашения из ?invite= */
+  invite?: string
 }
 
 const GUID_RE =
@@ -56,10 +58,26 @@ export function resolveRegistrationPartner(explicit?: string): string {
   return found || DEFAULT_PARTNER_GUID
 }
 
-/** Сразу сохранить ?partner= из URL (до history.replace, который сбрасывает query). */
+export function resolveRegistrationInvite(explicit?: string): string {
+  const candidates = [
+    (explicit || '').trim(),
+    typeof window !== 'undefined'
+      ? (new URLSearchParams(window.location.search).get('invite') || '').trim()
+      : '',
+    typeof window !== 'undefined' ? (localStorage.getItem('gvrs.invite') || '').trim() : '',
+  ]
+  return candidates.find((value) => GUID_RE.test(value)) || ''
+}
+
+/** Сразу сохранить ?invite= и старый ?partner= из URL (до history.replace, который сбрасывает query). */
 export function persistPartnerFromUrl(search?: string): void {
   if (typeof window === 'undefined') return
-  const raw = new URLSearchParams(search ?? window.location.search).get('partner') || ''
+  const params = new URLSearchParams(search ?? window.location.search)
+  const invite = (params.get('invite') || '').trim()
+  if (GUID_RE.test(invite)) {
+    localStorage.setItem('gvrs.invite', invite)
+  }
+  const raw = params.get('partner') || ''
   const value = raw.trim()
   if (GUID_RE.test(value)) {
     localStorage.setItem('gvrs.partner', value)
@@ -150,6 +168,10 @@ export function buildCheckRegistrationPayload(form: {
   if (typeof window !== 'undefined' && partner !== DEFAULT_PARTNER_GUID) {
     localStorage.setItem('gvrs.partner', partner)
   }
+  const invite = resolveRegistrationInvite()
+  if (typeof window !== 'undefined' && invite) {
+    localStorage.setItem('gvrs.invite', invite)
+  }
 
   return {
     name: name.slice(0, 24),
@@ -161,5 +183,6 @@ export function buildCheckRegistrationPayload(form: {
     code: (form.phone || '').trim(),
     transport,
     partner,
+    ...(invite ? { invite } : {}),
   }
 }

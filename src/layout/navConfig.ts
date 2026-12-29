@@ -42,9 +42,16 @@ export const MAIN_NAV: NavItem[] = [
   { id: 'profile', label: 'Профиль', path: '/profile', icon: User },
 ];
 
-export const FOOTER_NAV: NavItem[] = [
-  { id: 'partners', label: 'Партнёрам', path: '/partners', icon: Handshake, footer: true },
-];
+export const FOOTER_NAV: NavItem[] = [];
+
+export const PARTNER_NAV: NavItem = {
+  id: 'partnerCabinet',
+  label: 'Кабинет партнёра',
+  path: '/partner',
+  icon: Handshake,
+  footer: true,
+  roles: [3],
+};
 
 export const MOBILE_TABS: NavItem[] = [
   { id: 'home', label: 'Главная', path: '/', icon: LayoutGrid },

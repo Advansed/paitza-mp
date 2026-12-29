@@ -9,6 +9,7 @@ export const FreshShell: React.FC<{ children: React.ReactNode }> = ({ children }
   const { t } = useTranslation('fresh')
   const auth = useLoginStore((s) => s.auth)
   const name = useLoginStore((s) => s.name)
+  const userType = useLoginStore((s) => s.user_type)
 
   return (
     <div className="pf-page">
@@ -21,7 +22,7 @@ export const FreshShell: React.FC<{ children: React.ReactNode }> = ({ children }
             <Link to="/">{t('navHaul')}</Link>
             <Link to="/fresh" className="pf-nav-fresh">{t('navFresh')}</Link>
             <Link to="/fresh">{t('navCustoms')}</Link>
-            <Link to="/partners">{t('navPartners')}</Link>
+            {userType === 3 ? <Link to="/partner">{t('navPartners')}</Link> : null}
             <Link to="/feed">{t('navServices')}</Link>
             <Link to="/privacy">{t('navInfo')}</Link>
           </nav>

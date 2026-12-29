@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { NavLink } from 'react-router-dom';
-import { FOOTER_NAV, MAIN_NAV, filterNavByRole, isNavActive } from './navConfig';
+import { FOOTER_NAV, MAIN_NAV, PARTNER_NAV, filterNavByRole, isNavActive } from './navConfig';
 import { useLoginStore } from '../Store/loginStore';
 import { useAppPlan } from '../plan';
 import { roleLabel } from '../Store/roles';
@@ -18,7 +18,10 @@ type SidebarProps = {
 export const Sidebar: React.FC<SidebarProps> = ({ userType, pathname, onNavigate, compact }) => {
   const plan = useAppPlan();
   const main = filterNavByRole(MAIN_NAV, userType, plan);
-  const footer = filterNavByRole(FOOTER_NAV, userType, plan);
+  const footer = [
+    ...filterNavByRole(FOOTER_NAV, userType, plan),
+    ...filterNavByRole([PARTNER_NAV], userType, plan),
+  ];
   const { t } = useTranslation();
   const name = useLoginStore((s) => s.name);
   const image = useLoginStore((s) => s.image);

@@ -236,7 +236,8 @@
     "documents": "Documents",
     "settings": "Settings",
     "profile": "Profile",
-    "partners": "Partners"
+    "partners": "Partners",
+    "partnerCabinet": "Partner cabinet"
   },
   "home": {
     "welcome": "Welcome, {{name}}",
@@ -1135,5 +1136,51 @@
     "image": "Image",
     "preview": "Preview",
     "removeImage": "Remove image"
+  },
+  "partner": {
+    "cabinetTitle": "Partner cabinet",
+    "cabinetLead": "Personal invites, accepted participants and statistics",
+    "homeTitle": "Invites",
+    "openDashboard": "Open dashboard",
+    "statsTitle": "Statistics",
+    "statInvited": "Invited",
+    "statPending": "Waiting",
+    "statAccepted": "Accepted",
+    "statRevoked": "Revoked",
+    "statRate": "Acceptance rate",
+    "statMonthInvited": "Invited this month",
+    "statMonthAccepted": "Accepted this month",
+    "statCustomers": "Customers",
+    "statCarriers": "Carriers",
+    "formTitle": "New invite",
+    "formLead": "The link appears only after full name and phone.",
+    "fio": "Full name",
+    "phone": "Phone",
+    "createLink": "Create link",
+    "needFioPhone": "Enter full name and phone",
+    "createFailed": "Could not create the invite",
+    "revokeFailed": "Could not revoke the invite",
+    "copyFailed": "Could not copy the link",
+    "copy": "Copy",
+    "share": "Share",
+    "revoke": "Revoke",
+    "qr": "Invite QR code",
+    "invitedTitle": "Invited",
+    "acceptedTitle": "Accepted",
+    "emptyInvited": "No pending invites yet",
+    "emptyAccepted": "Nobody has accepted an invite yet",
+    "createdAt": "Created: {{date}}",
+    "loading": "Loading cabinet…",
+    "loadFailed": "Could not load the partner cabinet",
+    "untitled": "No name",
+    "bound": "Locked: {{from}} — {{to}}",
+    "roleCustomer": "Customer",
+    "roleCarrier": "Carrier",
+    "roleDispatcher": "Dispatcher",
+    "roleUnknown": "Role not set"
+  },
+  "fresh": {
+    "stubTitle": "In development",
+    "stubLead": "PAITZA FRESH will open soon. This page is a placeholder for now."
   }
 }

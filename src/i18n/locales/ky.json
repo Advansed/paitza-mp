@@ -236,7 +236,8 @@
     "documents": "Документтер",
     "settings": "Жөндөөлөр",
     "profile": "Жеке барак",
-    "partners": "Өнөктөштөргө"
+    "partners": "Өнөктөштөргө",
+    "partnerCabinet": "Өнөктөш кабинети"
   },
   "home": {
     "welcome": "Кош келиңиз, {{name}}",
@@ -1149,5 +1150,51 @@
     "image": "Сүрөт",
     "preview": "Алдын ала көрүү",
     "removeImage": "Сүрөттү өчүрүү"
+  },
+  "partner": {
+    "cabinetTitle": "Өнөктөш кабинети",
+    "cabinetLead": "Жеке чакыруулар, кабыл алгандар жана статистика",
+    "homeTitle": "Чакыруулар",
+    "openDashboard": "Дашбордду ачуу",
+    "statsTitle": "Статистика",
+    "statInvited": "Чакырылды",
+    "statPending": "Күтүүдө",
+    "statAccepted": "Кабыл алды",
+    "statRevoked": "Жокко чыгарылды",
+    "statRate": "Кабыл алуу үлүшү",
+    "statMonthInvited": "Ушул айда чакырылды",
+    "statMonthAccepted": "Ушул айда кабыл алды",
+    "statCustomers": "Кардарлар",
+    "statCarriers": "Ташуучулар",
+    "formTitle": "Жаңы чакыруу",
+    "formLead": "Шилтеме ФИО жана телефон киргизилгенден кийин гана пайда болот.",
+    "fio": "ФИО",
+    "phone": "Телефон",
+    "createLink": "Шилтеме түзүү",
+    "needFioPhone": "ФИО жана телефонду көрсөтүңүз",
+    "createFailed": "Чакыруу түзүлгөн жок",
+    "revokeFailed": "Чакыруу жокко чыгарылган жок",
+    "copyFailed": "Шилтеме көчүрүлгөн жок",
+    "copy": "Көчүрүү",
+    "share": "Бөлүшүү",
+    "revoke": "Жокко чыгаруу",
+    "qr": "Чакыруу QR коду",
+    "invitedTitle": "Чакырылгандар",
+    "acceptedTitle": "Кабыл алгандар",
+    "emptyInvited": "Күтүүдөгү чакыруулар жок",
+    "emptyAccepted": "Азырынча эч ким чакырууну кабыл алган жок",
+    "createdAt": "Түзүлдү: {{date}}",
+    "loading": "Кабинет жүктөлүүдө…",
+    "loadFailed": "Өнөктөш кабинети жүктөлгөн жок",
+    "untitled": "Аты жок",
+    "bound": "Бекитүү: {{from}} — {{to}}",
+    "roleCustomer": "Кардар",
+    "roleCarrier": "Ташуучу",
+    "roleDispatcher": "Диспетчер",
+    "roleUnknown": "Роль көрсөтүлгөн эмес"
+  },
+  "fresh": {
+    "stubTitle": "Иштелүүдө",
+    "stubLead": "PAITZA FRESH бөлүмү жакында ачылат. Азырынча бул убактылуу бет."
   }
 }

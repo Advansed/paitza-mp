@@ -22,7 +22,8 @@ import { intlLocale } from '../../i18n';
 import { useTransportData } from '../../Store/transportStore';
 import { useCompanyData } from '../../Store/companyStore';
 import { useAccountData } from '../../Store/accountStore';
-import { isExecutorRole } from '../../Store/roles';
+import { isDispatcher, isExecutorRole } from '../../Store/roles';
+import { PartnerDeskStats } from '../../partner/PartnerDeskStats';
 import { PanelFrame } from '../../layout/PanelFrame';
 import { FreshHomeBanner } from '../../fresh/FreshHomeBanner';
 import styles from './HomePage.module.css';
@@ -108,6 +109,7 @@ export const HomePage: React.FC = () => {
   return (
     <PanelFrame title={t('welcome', { name: displayName })} bare>
       <div className={styles.page}>
+        {isDispatcher(userType) && <PartnerDeskStats />}
         <div className={styles.stats}>
           <div className={styles.statCard}>
             <div className={styles.statHead}>

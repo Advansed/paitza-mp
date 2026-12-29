@@ -9,6 +9,7 @@ import { LoadingSpinner } from './SharedComponents'
 import { RegistrationForm } from './registration'
 import './Login.css'
 import RecoveryForm from './recovery/RecoveryForm'
+import { persistPartnerFromUrl } from './registration/registrationPayload'
 
 export type LoginFormMode = 'login' | 'register' | 'recovery'
 
@@ -30,6 +31,10 @@ const Login: React.FC<LoginProps> = ({
   useEffect(() => {
     setCurrentForm(initialMode)
   }, [initialMode])
+
+  useEffect(() => {
+    persistPartnerFromUrl()
+  }, [])
 
   useEffect(() => {
     if (variant !== 'modal') return

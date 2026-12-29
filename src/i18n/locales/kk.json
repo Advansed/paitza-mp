@@ -236,7 +236,8 @@
     "documents": "Құжаттар",
     "settings": "Параметрлер",
     "profile": "Бейін",
-    "partners": "Серіктестерге"
+    "partners": "Серіктестерге",
+    "partnerCabinet": "Серіктес кабинеті"
   },
   "home": {
     "welcome": "Қош келдіңіз, {{name}}",
@@ -1149,5 +1150,51 @@
     "image": "Сурет",
     "preview": "Алдын ала қарау",
     "removeImage": "Суретті жою"
+  },
+  "partner": {
+    "cabinetTitle": "Серіктес кабинеті",
+    "cabinetLead": "Жеке шақырулар, қабылдағандар және статистика",
+    "homeTitle": "Шақырулар",
+    "openDashboard": "Дашбордты ашу",
+    "statsTitle": "Статистика",
+    "statInvited": "Шақырылды",
+    "statPending": "Күтуде",
+    "statAccepted": "Қабылдады",
+    "statRevoked": "Кері қайтарылды",
+    "statRate": "Қабылдау үлесі",
+    "statMonthInvited": "Осы айда шақырылды",
+    "statMonthAccepted": "Осы айда қабылдады",
+    "statCustomers": "Тапсырыс берушілер",
+    "statCarriers": "Тасымалдаушылар",
+    "formTitle": "Жаңа шақыру",
+    "formLead": "Сілтеме тек ТАӘ және телефон енгізілгеннен кейін пайда болады.",
+    "fio": "ТАӘ",
+    "phone": "Телефон",
+    "createLink": "Сілтеме жасау",
+    "needFioPhone": "ТАӘ және телефонды көрсетіңіз",
+    "createFailed": "Шақыру жасалмады",
+    "revokeFailed": "Шақыру кері қайтарылмады",
+    "copyFailed": "Сілтеме көшірілмеді",
+    "copy": "Көшіру",
+    "share": "Бөлісу",
+    "revoke": "Кері қайтару",
+    "qr": "Шақыру QR коды",
+    "invitedTitle": "Шақырылғандар",
+    "acceptedTitle": "Қабылдағандар",
+    "emptyInvited": "Күтудегі шақырулар жоқ",
+    "emptyAccepted": "Әзірге ешкім шақыруды қабылдамады",
+    "createdAt": "Құрылды: {{date}}",
+    "loading": "Кабинет жүктелуде…",
+    "loadFailed": "Серіктес кабинеті жүктелмеді",
+    "untitled": "Аты жоқ",
+    "bound": "Бекіту: {{from}} — {{to}}",
+    "roleCustomer": "Тапсырыс беруші",
+    "roleCarrier": "Тасымалдаушы",
+    "roleDispatcher": "Диспетчер",
+    "roleUnknown": "Рөл көрсетілмеген"
+  },
+  "fresh": {
+    "stubTitle": "Әзірленуде",
+    "stubLead": "PAITZA FRESH бөлімі жақында ашылады. Әзірге мұнда уақытша бет."
   }
 }
